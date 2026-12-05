@@ -59,8 +59,8 @@ const submit = () => form.post(route('checkout.store'));
 <template>
     <Head :title="t('checkout.title')" />
     <StorefrontLayout>
-        <form class="mx-auto max-w-5xl px-5 py-8 pb-28 lg:px-8" @submit.prevent="submit">
-            <h1 class="text-3xl font-bold tracking-tight">{{ t('checkout.title') }}</h1>
+        <form class="mx-auto max-w-5xl px-5 pb-28 pt-6 lg:px-8 lg:pb-16 lg:pt-10" @submit.prevent="submit">
+            <h1 class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{{ t('checkout.title') }}</h1>
             <p class="mt-2 text-neutral-600">{{ t('checkout.subtitle') }}</p>
 
             <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
@@ -74,7 +74,7 @@ const submit = () => form.post(route('checkout.store'));
                     <p v-if="form.errors.cart" class="text-sm text-red-600">{{ form.errors.cart }}</p>
                     <button
                         type="submit"
-                        class="fixed inset-x-0 bottom-0 z-30 h-14 bg-neutral-950 text-sm font-bold text-white disabled:opacity-40 lg:static lg:h-12 lg:w-full"
+                        class="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 h-14 rounded-full bg-ink text-sm font-semibold text-white shadow-lg transition-colors hover:bg-neutral-800 disabled:bg-neutral-400 lg:static lg:h-12 lg:w-full lg:shadow-none"
                         :disabled="form.processing || !cart?.items?.length || !form.courier_service"
                     >
                         {{ form.processing ? t('checkout.processing') : t('checkout.pay_now') }}

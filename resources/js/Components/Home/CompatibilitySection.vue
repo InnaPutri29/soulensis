@@ -22,7 +22,7 @@ const rows = ['glasses', 'utility', 'sunglasses', 'goggles'];
                 <li
                     v-for="(row, index) in rows"
                     :key="row"
-                    class="reveal group grid grid-cols-[3rem_1fr] gap-x-4 border-t border-neutral-300/70 py-7 last:border-b sm:grid-cols-[4rem_1fr_1fr]"
+                    class="reveal group grid grid-cols-[2.5rem_1fr] gap-x-3 sm:gap-x-4 border-t border-neutral-300/70 py-7 last:border-b sm:grid-cols-[4rem_1fr_1fr]"
                     :style="{ transitionDelay: `${index * 70}ms` }"
                 >
                     <span class="font-mono text-sm text-neutral-400 transition-colors group-hover:text-sky-deep">0{{ index + 1 }}</span>

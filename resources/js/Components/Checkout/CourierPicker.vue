@@ -13,8 +13,8 @@ const { t } = useTranslation();
 </script>
 
 <template>
-    <section class="border border-neutral-200 bg-white p-5">
-        <h2 class="font-bold">{{ t('checkout.courier_title') }}</h2>
+    <section class="rounded-[22px] bg-sky p-5 sm:p-6">
+        <h2 class="font-semibold">{{ t('checkout.courier_title') }}</h2>
         <p v-if="loading" class="mt-3 text-sm text-neutral-500">{{ t('checkout.loading_rates') }}</p>
         <p v-else-if="!rates.length" class="mt-3 text-sm text-neutral-500">{{ t('checkout.courier_hint') }}</p>
 
@@ -22,8 +22,8 @@ const { t } = useTranslation();
             <label
                 v-for="rate in rates"
                 :key="rate.service"
-                class="flex cursor-pointer items-center justify-between border p-3 text-sm"
-                :class="selected === rate.service ? 'border-neutral-950' : 'border-neutral-200'"
+                class="flex cursor-pointer items-center justify-between rounded-xl border bg-white p-4 text-sm transition-colors"
+                :class="selected === rate.service ? 'border-ink' : 'border-transparent'"
             >
                 <span class="flex items-center gap-3">
                     <input v-model="selected" type="radio" name="courier" :value="rate.service" class="accent-neutral-950" />

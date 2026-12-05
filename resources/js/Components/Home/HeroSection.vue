@@ -38,7 +38,7 @@ const photoMissing = ref(false);
         </div>
 
         <figure class="hero-photo relative overflow-hidden rounded-[28px] bg-sky lg:col-span-5 lg:col-start-8 lg:self-center">
-            <div class="h-[30svh] min-h-[200px] sm:h-[38svh] lg:aspect-[4/5] lg:h-auto lg:max-h-[64svh] lg:w-full">
+            <div class="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] lg:max-h-[64svh] lg:w-full">
                 <img v-if="!photoMissing" :src="photo" alt="Soulensis stick-on lenses" class="h-full w-full object-cover" @error="photoMissing = true" />
                 <div v-else class="h-full w-full bg-gradient-to-b from-neutral-300 via-neutral-200 to-neutral-100"></div>
             </div>

@@ -25,14 +25,14 @@ const current = computed(() => tabs.find((tab) => tab.key === active.value));
                 <h2 class="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{{ t('guide.title') }}</h2>
                 <p class="mt-5 max-w-sm text-neutral-400">{{ t('guide.subtitle') }}</p>
 
-                <div class="mt-10 flex flex-wrap gap-2" role="tablist">
+                <div class="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" role="tablist">
                     <button
                         v-for="tab in tabs"
                         :key="tab.key"
                         type="button"
                         role="tab"
                         :aria-selected="active === tab.key"
-                        class="rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300"
+                        class="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300"
                         :class="active === tab.key ? 'bg-white text-ink' : 'text-neutral-400 ring-1 ring-white/20 hover:text-white'"
                         @click="active = tab.key"
                     >
@@ -47,8 +47,8 @@ const current = computed(() => tabs.find((tab) => tab.key === active.value));
 
             <Transition mode="out-in" enter-active-class="transition duration-400 ease-out" enter-from-class="opacity-0 translate-y-3" leave-active-class="transition duration-200" leave-to-class="opacity-0">
                 <ol :key="active" class="lg:col-span-7" role="tabpanel">
-                    <li v-for="([title, desc], index) in current.items" :key="title" class="grid grid-cols-[4.5rem_1fr] border-t border-white/15 py-8 first:border-t-0 first:pt-0">
-                        <span class="text-4xl font-semibold tracking-[-0.04em] text-white/25">{{ String(index + 1).padStart(2, '0') }}</span>
+                    <li v-for="([title, desc], index) in current.items" :key="title" class="grid grid-cols-[3rem_1fr] sm:grid-cols-[4.5rem_1fr] border-t border-white/15 py-8 first:border-t-0 first:pt-0">
+                        <span class="text-3xl font-semibold tracking-[-0.04em] text-white/25 sm:text-4xl">{{ String(index + 1).padStart(2, '0') }}</span>
                         <div>
                             <h3 class="text-lg font-semibold">{{ t(title) }}</h3>
                             <p class="mt-2 max-w-lg leading-7 text-neutral-400">{{ t(desc) }}</p>

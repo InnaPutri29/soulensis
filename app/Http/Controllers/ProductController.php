@@ -58,12 +58,14 @@ class ProductController extends Controller
                 'lens_type' => $product->lens_type,
                 'correction_type' => $product->correction_type,
                 'name' => $product->localized('name', $locale),
+                'short_name' => $product->shortName($locale),
                 'tagline' => $product->localized('tagline', $locale),
                 'description' => $product->localized('description', $locale),
                 'placement_guide' => $product->localized('placement_guide', $locale),
                 'base_price' => (float) $product->base_price,
                 'images' => $product->imageUrls(),
-                'variants' => $product->variants->map(fn (ProductVariant $variant) => [
+                // Weakest power first (-1.00 … -6.00 / +1.00 … +6.00), the way buyers read a prescription.
+                'variants' => $product->variants->sortBy(fn (ProductVariant $variant) => abs((float) $variant->diopter_value))->map(fn (ProductVariant $variant) => [
                     'id' => $variant->id,
                     'diopter_label' => $variant->diopter_label,
                     'diopter_value' => (float) $variant->diopter_value,

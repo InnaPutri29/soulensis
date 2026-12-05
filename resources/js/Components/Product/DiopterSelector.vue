@@ -28,21 +28,21 @@ const eyes = [
 
 <template>
     <div class="space-y-5">
-        <label class="flex items-center gap-3 text-sm font-bold">
+        <label class="flex cursor-pointer items-center gap-3 rounded-2xl bg-sky px-4 py-3 text-sm font-semibold">
             <input v-model="same" type="checkbox" class="h-4 w-4 accent-neutral-950" />
             {{ t('product.same_power') }}
         </label>
 
         <fieldset v-for="eye in eyes" v-show="!(same && eye.key === 'right')" :key="eye.key">
-            <legend class="mb-2 text-sm font-bold">{{ t(eye.label) }}</legend>
-            <div class="flex flex-wrap gap-2">
+            <legend class="mb-3 text-sm font-semibold">{{ t(eye.label) }}</legend>
+            <div class="grid grid-cols-4 gap-2 sm:grid-cols-6">
                 <button
                     v-for="variant in props.variants"
                     :key="variant.id"
                     type="button"
                     :disabled="isDisabled(variant)"
-                    class="h-10 min-w-16 border px-3 text-sm font-medium disabled:cursor-not-allowed disabled:border-dashed disabled:text-neutral-300"
-                    :class="eye.model.value === variant.id ? 'border-neutral-950 bg-neutral-950 text-white' : 'border-neutral-300 hover:border-neutral-950'"
+                    class="h-11 rounded-full border text-sm font-medium tabular-nums transition-colors disabled:cursor-not-allowed disabled:border-dashed disabled:text-neutral-300"
+                    :class="eye.model.value === variant.id ? 'border-ink bg-ink text-white' : 'border-neutral-200 hover:border-ink'"
                     :title="isDisabled(variant) ? t('product.out_of_stock') : ''"
                     @click="eye.model.value = variant.id"
                 >

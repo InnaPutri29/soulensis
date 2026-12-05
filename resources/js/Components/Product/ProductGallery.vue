@@ -11,7 +11,7 @@ const current = ref(0);
 
 <template>
     <div>
-        <div class="aspect-square overflow-hidden bg-neutral-100">
+        <div class="aspect-square overflow-hidden rounded-[22px] bg-sky">
             <img v-if="props.images.length" :src="props.images[current]" :alt="alt" class="h-full w-full object-cover" />
         </div>
         <div v-if="props.images.length > 1" class="mt-3 flex gap-2">
@@ -19,7 +19,7 @@ const current = ref(0);
                 v-for="(image, index) in props.images"
                 :key="image"
                 type="button"
-                class="h-16 w-16 overflow-hidden border-2"
+                class="h-16 w-16 overflow-hidden rounded-xl border-2"
                 :class="index === current ? 'border-neutral-950' : 'border-transparent'"
                 @click="current = index"
             >

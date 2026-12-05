@@ -46,27 +46,27 @@ const submit = (thenCheckout) => {
 </script>
 
 <template>
-    <Head :title="product.name" />
+    <Head :title="product.short_name" />
     <StorefrontLayout>
-        <div class="mx-auto max-w-7xl px-5 py-8 lg:px-8">
-            <Link :href="route('home') + '#catalog'" class="mb-6 inline-flex items-center gap-2 text-sm font-bold">
-                <ArrowLeft class="h-4 w-4" /> {{ t('product.back') }}
+        <div class="mx-auto max-w-7xl px-5 pb-28 pt-6 md:pb-16 lg:px-8 lg:pt-10">
+            <Link :href="route('products.index')" class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-ink">
+                <ArrowLeft class="h-4 w-4" /> {{ t('products.title') }}
             </Link>
 
-            <div class="grid gap-10 md:grid-cols-2">
+            <div class="grid gap-8 md:grid-cols-2 md:gap-12">
                 <ProductGallery :images="product.images" :alt="product.name" />
 
                 <div class="space-y-6">
                     <div>
-                        <h1 class="text-3xl font-bold tracking-tight">{{ product.name }}</h1>
+                        <h1 class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{{ product.short_name }}</h1>
                         <p class="mt-2 text-neutral-600">{{ product.tagline }}</p>
-                        <p class="mt-4 text-2xl font-bold">{{ formatRupiah(total) }} <span class="text-sm font-normal text-neutral-500">{{ t('catalog.per_pair') }}</span></p>
+                        <p class="mt-4 text-2xl font-semibold">{{ formatRupiah(total) }} <span class="text-sm font-normal text-neutral-500">{{ t('catalog.per_pair') }}</span></p>
                     </div>
 
                     <OpticalWarning />
 
                     <div>
-                        <h2 class="mb-3 font-bold">{{ t('product.select_diopter') }}</h2>
+                        <h2 class="mb-3 font-semibold">{{ t('product.select_diopter') }}</h2>
                         <DiopterSelector v-model:left="leftId" v-model:right="rightId" v-model:same="samePower" :variants="product.variants" />
                     </div>
 
@@ -75,7 +75,7 @@ const submit = (thenCheckout) => {
                     <div class="space-y-4 border-t border-neutral-200 pt-6 text-sm leading-6 text-neutral-700">
                         <p>{{ product.description }}</p>
                         <div>
-                            <h2 class="font-bold text-neutral-950">{{ t('product.placement_title') }}</h2>
+                            <h2 class="font-semibold text-ink">{{ t('product.placement_title') }}</h2>
                             <p class="mt-1">{{ product.placement_guide }}</p>
                         </div>
                     </div>
