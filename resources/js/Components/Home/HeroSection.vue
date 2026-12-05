@@ -11,8 +11,8 @@ const photoMissing = ref(false);
 </script>
 
 <template>
-    <!-- Fits one screen: viewport height minus the 5rem header. -->
-    <section class="mx-auto grid max-w-7xl gap-6 px-5 pb-6 pt-4 lg:h-[calc(100svh-5rem)] lg:max-h-[860px] lg:min-h-[560px] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-8 lg:pt-6">
+    <!-- Fits one screen with the marquee band peeking below; bottom gap matches the next section top gap. -->
+    <section class="mx-auto grid max-w-7xl gap-6 px-5 pb-12 pt-4 lg:min-h-[calc(100svh-15rem)] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-16 lg:pt-6">
         <div class="flex flex-col justify-center gap-10 lg:col-span-7 lg:py-4">
             <div>
                 <p class="hero-in text-sm text-neutral-500">{{ t('hero.badge') }}</p>

@@ -27,12 +27,12 @@ const simulate = (action) =>
             <h1 class="text-3xl font-semibold tracking-[-0.03em]">{{ t('payment.title') }}</h1>
             <span v-if="driver === 'mock'" class="mt-3 inline-block rounded-full bg-sky px-3 py-1 text-xs font-bold">{{ t('payment.sandbox_badge') }}</span>
 
-            <dl class="mt-6 space-y-2 rounded-[22px] bg-sky p-5 text-sm">
+            <dl class="mt-6 space-y-2 glass rounded-[22px] p-5 text-sm">
                 <div class="flex justify-between"><dt>{{ t('payment.order_number') }}</dt><dd class="font-bold">{{ order.order_number }}</dd></div>
                 <div class="flex justify-between"><dt>{{ t('payment.total_due') }}</dt><dd class="font-bold">{{ formatRupiah(order.total_amount) }}</dd></div>
             </dl>
 
-            <p v-if="order.payment_status === 'paid'" class="mt-6 rounded-2xl bg-sky p-4 text-sm">{{ t('payment.paid_notice') }}</p>
+            <p v-if="order.payment_status === 'paid'" class="mt-6 glass rounded-2xl p-4 text-sm">{{ t('payment.paid_notice') }}</p>
             <p v-else-if="['expired', 'cancelled', 'failed'].includes(order.payment_status)" class="mt-6 rounded-2xl bg-red-50 p-4 text-sm text-red-800">{{ t('payment.cancelled_notice') }}</p>
 
             <div v-else-if="driver === 'mock'" class="mt-6 grid gap-3">

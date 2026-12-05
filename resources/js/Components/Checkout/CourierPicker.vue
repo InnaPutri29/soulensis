@@ -13,7 +13,7 @@ const { t } = useTranslation();
 </script>
 
 <template>
-    <section class="rounded-[22px] bg-sky p-5 sm:p-6">
+    <section class="glass rounded-[22px] p-5 sm:p-6">
         <h2 class="font-semibold">{{ t('checkout.courier_title') }}</h2>
         <p v-if="loading" class="mt-3 text-sm text-neutral-500">{{ t('checkout.loading_rates') }}</p>
         <p v-else-if="!rates.length" class="mt-3 text-sm text-neutral-500">{{ t('checkout.courier_hint') }}</p>

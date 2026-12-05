@@ -53,7 +53,7 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
 <template>
     <header
         class="sticky top-0 z-40 transition-all duration-300"
-        :class="scrolled ? 'px-3 pt-2 lg:px-6' : 'bg-paper'"
+        :class="scrolled ? 'px-3 pt-2 lg:px-6' : 'bg-transparent'"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 lg:px-8" :class="scrolled ? 'glass h-14 max-w-6xl rounded-full !px-3 sm:!px-4' : 'h-20'">
             <Link :href="home" class="group flex items-center gap-3" aria-label="Soulensis">

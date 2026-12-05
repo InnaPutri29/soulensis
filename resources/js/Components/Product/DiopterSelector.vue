@@ -28,7 +28,7 @@ const eyes = [
 
 <template>
     <div class="space-y-5">
-        <label class="flex cursor-pointer items-center gap-3 rounded-2xl bg-sky px-4 py-3 text-sm font-semibold">
+        <label class="flex cursor-pointer items-center gap-3 glass rounded-2xl px-4 py-3 text-sm font-semibold">
             <input v-model="same" type="checkbox" class="h-4 w-4 accent-neutral-950" />
             {{ t('product.same_power') }}
         </label>

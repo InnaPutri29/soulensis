@@ -18,7 +18,7 @@ const fields = [
 </script>
 
 <template>
-    <section class="space-y-4 rounded-[22px] bg-sky p-5 sm:p-6">
+    <section class="space-y-4 glass rounded-[22px] p-5 sm:p-6">
         <h2 class="font-semibold">{{ t('checkout.shipping_info') }}</h2>
 
         <label v-for="field in fields" :key="field.key" class="block text-sm">

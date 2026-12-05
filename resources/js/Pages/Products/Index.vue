@@ -41,7 +41,7 @@ const visible = computed(() =>
                         role="tab"
                         :aria-selected="active === filter.key"
                         class="rounded-full px-4 py-2 text-sm font-medium transition-colors"
-                        :class="active === filter.key ? 'bg-ink text-white' : 'bg-sky hover:bg-neutral-200'"
+                        :class="active === filter.key ? 'bg-ink text-white' : 'glass hover:bg-white/80'"
                         @click="active = filter.key"
                     >
                         {{ t(filter.label) }}

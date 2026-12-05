@@ -8,7 +8,7 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <title inertia>{{ config('app.name', 'Soulensis') }}</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|anton:400|playwrite-id:300,400" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|anton:400|merriweather:400,700" rel="stylesheet" />
         @routes
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @inertiaHead

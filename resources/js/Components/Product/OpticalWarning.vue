@@ -6,7 +6,7 @@ const { t } = useTranslation();
 </script>
 
 <template>
-    <div class="flex gap-3 rounded-2xl bg-sky p-4 text-sm">
+    <div class="flex gap-3 glass rounded-2xl p-4 text-sm">
         <TriangleAlert class="h-5 w-5 shrink-0 text-ink" />
         <div>
             <p class="font-bold">{{ t('product.warning_title') }}</p>

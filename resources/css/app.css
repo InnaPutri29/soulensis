@@ -8,7 +8,7 @@
 
 @theme {
     --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-    --font-script: 'Playwrite ID', 'Dancing Script', cursive;
+    --font-serif: 'Merriweather', Georgia, serif;
     --color-paper: #ffffff;
     --color-ink: #111111;
     --color-sky: #f2f2f2;
@@ -87,4 +87,20 @@ body {
     backdrop-filter: blur(14px) saturate(170%);
     border: 1px solid rgba(255, 255, 255, 0.55);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 16px -6px rgba(0, 0, 0, 0.25);
+}
+
+/* Ambient background (StorefrontLayout): slow-drifting soft gray blobs. */
+.ambient-blob {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0) 65%);
+    filter: blur(20px);
+    animation: ambient-drift 22s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ambient-blob { animation: none; }
 }

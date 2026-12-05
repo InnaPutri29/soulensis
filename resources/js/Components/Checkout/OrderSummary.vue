@@ -12,7 +12,7 @@ const { t } = useTranslation();
 
 <template>
     <!-- Display only: the server recalculates every amount at checkout (PRD §6). -->
-    <section class="rounded-[22px] bg-sky p-5 sm:p-6">
+    <section class="glass rounded-[22px] p-5 sm:p-6">
         <h2 class="font-semibold">{{ t('checkout.summary_title') }}</h2>
         <ul class="mt-4 space-y-3 text-sm">
             <li v-for="item in cart.items" :key="item.id" class="flex justify-between gap-3">

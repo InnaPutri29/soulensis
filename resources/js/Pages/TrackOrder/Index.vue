@@ -27,9 +27,9 @@ const search = () => form.get(route('track-order'), { preserveState: true });
             <h1 class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{{ t('track.title') }}</h1>
             <p class="mt-2 text-neutral-600">{{ t('track.subtitle') }}</p>
 
-            <form class="mt-8 grid gap-3 rounded-[22px] bg-sky p-4 md:grid-cols-[1fr_1fr_auto]" @submit.prevent="search">
-                <input v-model="form.order_number" type="text" :placeholder="t('track.order_number')" class="h-12 rounded-xl border border-neutral-200 bg-white px-4 outline-none focus:border-ink" required />
-                <input v-model="form.contact" type="text" :placeholder="t('track.contact')" class="h-12 rounded-xl border border-neutral-200 bg-white px-4 outline-none focus:border-ink" required />
+            <form class="mt-8 grid gap-3 glass rounded-[22px] p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" @submit.prevent="search">
+                <input v-model="form.order_number" type="text" :placeholder="t('track.order_number')" class="h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-white px-4 outline-none focus:border-ink" required />
+                <input v-model="form.contact" type="text" :placeholder="t('track.contact')" class="h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-white px-4 outline-none focus:border-ink" required />
                 <button type="submit" class="h-12 whitespace-nowrap rounded-full bg-ink px-6 text-sm font-semibold text-white transition active:scale-95">{{ t('track.search_cta') }}</button>
             </form>
 
