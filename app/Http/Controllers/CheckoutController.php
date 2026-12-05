@@ -27,6 +27,7 @@ class CheckoutController extends Controller
     public function index(): Response
     {
         return Inertia::render('Checkout/Index', [
+            'destinations' => $this->shippingCalculator->destinations(),
             'paymentDriver' => config('soulensis.payment.driver'),
             'midtransClientKey' => config('soulensis.payment.midtrans.client_key'),
         ]);
@@ -71,13 +72,25 @@ class CheckoutController extends Controller
         return redirect()->route('checkout.mock-pay.show', ['order' => $order->order_number]);
     }
 
-    public function showMockPayment(Order $order): JsonResponse
+    public function showMockPayment(Request $request, Order $order): Response|JsonResponse
     {
         $order->load(['items', 'statusLogs']);
 
-        return response()->json([
-            'order' => $order,
+        if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+            return response()->json([
+                'order' => $order,
+                'driver' => config('soulensis.payment.driver'),
+            ]);
+        }
+
+        return Inertia::render('Checkout/Payment', [
+            'order' => $order->only([
+                'order_number', 'customer_name', 'total_amount', 'payment_status', 'order_status',
+            ]),
             'driver' => config('soulensis.payment.driver'),
+            'snapToken' => $order->snap_token,
+            'midtransClientKey' => config('soulensis.payment.midtrans.client_key'),
+            'midtransIsProduction' => (bool) config('soulensis.payment.midtrans.is_production'),
         ]);
     }
 

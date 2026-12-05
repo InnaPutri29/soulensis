@@ -1,0 +1,27 @@
+<script setup>
+import { Head } from '@inertiajs/vue3';
+import StorefrontLayout from '@/Layouts/StorefrontLayout.vue';
+import HeroSection from '@/Components/Home/HeroSection.vue';
+import CompatibilitySection from '@/Components/Home/CompatibilitySection.vue';
+import LensShowcase from '@/Components/Home/LensShowcase.vue';
+import InstallGuideTabs from '@/Components/Home/InstallGuideTabs.vue';
+import ReviewsSection from '@/Components/Home/ReviewsSection.vue';
+import FaqAccordion from '@/Components/Home/FaqAccordion.vue';
+
+defineProps({
+    products: { type: Array, default: () => [] },
+    reviews: { type: Array, default: () => [] },
+});
+</script>
+
+<template>
+    <Head title="Stick-On Corrective Lenses" />
+    <StorefrontLayout>
+        <HeroSection />
+        <CompatibilitySection />
+        <LensShowcase :products="products" />
+        <InstallGuideTabs />
+        <ReviewsSection :reviews="reviews" />
+        <FaqAccordion />
+    </StorefrontLayout>
+</template>
