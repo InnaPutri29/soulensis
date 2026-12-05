@@ -32,7 +32,7 @@ class ProductController extends Controller
                 'description' => $product->localized('description', $locale),
                 'placement_guide' => $product->localized('placement_guide', $locale),
                 'base_price' => (float) $product->base_price,
-                'images' => $product->images ?? [],
+                'images' => $product->imageUrls(),
                 'variants' => $product->variants->map(fn (ProductVariant $variant) => [
                     'id' => $variant->id,
                     'diopter_label' => $variant->diopter_label,

@@ -2,11 +2,9 @@
 
 namespace App\Filament\Resources\Vouchers\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class VouchersTable
@@ -15,56 +13,20 @@ class VouchersTable
     {
         return $table
             ->columns([
-                TextColumn::make('code')
-                    ->searchable(),
-                TextColumn::make('name_id')
-                    ->searchable(),
-                TextColumn::make('name_en')
-                    ->searchable(),
-                TextColumn::make('type')
-                    ->searchable(),
-                TextColumn::make('value')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('min_order_amount')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('max_discount_amount')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('usage_limit')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('used_count')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('starts_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('expires_at')
-                    ->dateTime()
-                    ->sortable(),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
+                TextColumn::make('code')->label('Kode')->searchable()->copyable()->weight('bold')
+                    ->description(fn ($record) => $record->name_id),
+                TextColumn::make('value')->label('Diskon')
+                    ->formatStateUsing(fn ($state, $record) => $record->type === 'percentage'
+                        ? rtrim(rtrim(number_format((float) $state, 2, ',', '.'), '0'), ',').'%'
+                        : 'Rp'.number_format((float) $state, 0, ',', '.')),
+                TextColumn::make('min_order_amount')->label('Min. Belanja')->money('IDR', locale: 'id'),
+                TextColumn::make('used_count')->label('Terpakai')
+                    ->formatStateUsing(fn ($state, $record) => $state.' / '.($record->usage_limit ?? '∞')),
+                TextColumn::make('expires_at')->label('Berakhir')->dateTime('d M Y')->placeholder('Tanpa batas')->sortable(),
+                ToggleColumn::make('is_active')->label('Aktif'),
             ])
             ->recordActions([
                 EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

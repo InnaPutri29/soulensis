@@ -293,6 +293,30 @@ class CheckoutService
     }
 
     /**
+     * Mark a shipped order as delivered/completed and append the final tracking log.
+     */
+    public function markAsCompleted(Order $order): Order
+    {
+        return DB::transaction(function () use ($order): Order {
+            $order->update([
+                'order_status' => 'completed',
+                'completed_at' => $order->completed_at ?? now(),
+            ]);
+
+            OrderStatusLog::create([
+                'order_id' => $order->id,
+                'status' => 'completed',
+                'title_id' => 'Pesanan Selesai',
+                'title_en' => 'Order Completed',
+                'description_id' => 'Paket telah diterima. Terima kasih telah berbelanja di Soulensis!',
+                'description_en' => 'Package delivered. Thank you for shopping with Soulensis!',
+            ]);
+
+            return $order->fresh(['statusLogs']);
+        });
+    }
+
+    /**
      * Restore reserved variant pieces and voucher quota when an unpaid order is cancelled/expired.
      */
     private function restoreOrderStock(Order $order): void

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 /**
  * Stick-on corrective lens product model with bilingual storefront copy.
@@ -56,5 +57,20 @@ class Product extends Model
         $suffix = $locale === 'en' ? 'en' : 'id';
 
         return $this->{"{$field}_{$suffix}"} ?? $this->{"{$field}_id"};
+    }
+
+    /**
+     * Public URLs for product photos: admin uploads live on the public disk
+     * ("products/x.jpg" -> "/storage/products/x.jpg"); absolute paths pass through.
+     *
+     * @return array<int, string>
+     */
+    public function imageUrls(): array
+    {
+        return collect($this->images ?? [])
+            ->filter()
+            ->map(fn (string $path) => Str::startsWith($path, ['/', 'http://', 'https://']) ? $path : '/storage/'.ltrim($path, '/'))
+            ->values()
+            ->all();
     }
 }

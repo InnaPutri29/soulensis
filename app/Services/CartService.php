@@ -272,7 +272,7 @@ class CartService
                 'product_id' => $product->id,
                 'slug' => $product->slug,
                 'product_name' => $product->localized('name', $locale),
-                'image' => $product->images[0] ?? '/images/logo.jpeg',
+                'image' => $product->imageUrls()[0] ?? '/images/logo.jpeg',
                 'left_variant_id' => $left->id,
                 'right_variant_id' => $right->id,
                 'left_diopter_label' => $left->diopter_label,

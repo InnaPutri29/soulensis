@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\Products\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -14,48 +12,19 @@ class ProductsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('sort_order')
             ->columns([
-                TextColumn::make('slug')
-                    ->searchable(),
-                TextColumn::make('lens_type')
-                    ->searchable(),
-                TextColumn::make('correction_type')
-                    ->searchable(),
-                TextColumn::make('name_id')
-                    ->searchable(),
-                TextColumn::make('name_en')
-                    ->searchable(),
-                TextColumn::make('tagline_id')
-                    ->searchable(),
-                TextColumn::make('tagline_en')
-                    ->searchable(),
-                TextColumn::make('base_price')
-                    ->money()
-                    ->sortable(),
-                TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
+                TextColumn::make('name_id')->label('Produk')->searchable()->weight('bold')
+                    ->description(fn ($record) => $record->slug),
+                TextColumn::make('correction_type')->label('Koreksi')->badge()
+                    ->formatStateUsing(fn (string $state) => $state === 'reading' ? 'Plus' : 'Minus'),
+                TextColumn::make('base_price')->label('Harga')->money('IDR', locale: 'id')->sortable(),
+                TextColumn::make('variants_sum_stock')->label('Total Stok')->sum('variants', 'stock')->sortable(),
+                TextColumn::make('variants_count')->label('Varian')->counts('variants'),
+                IconColumn::make('is_active')->label('Aktif')->boolean(),
             ])
             ->recordActions([
                 EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

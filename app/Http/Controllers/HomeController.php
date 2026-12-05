@@ -26,7 +26,7 @@ class HomeController extends Controller
                 'name' => $product->localized('name', $locale),
                 'tagline' => $product->localized('tagline', $locale),
                 'base_price' => (float) $product->base_price,
-                'image' => $product->images[0] ?? null,
+                'image' => $product->imageUrls()[0] ?? null,
             ]);
 
         $reviews = Review::where('is_published', true)
