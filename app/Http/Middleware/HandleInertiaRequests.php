@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Product;
+use App\Models\SiteContent;
 use App\Services\CartService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -44,6 +45,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'locale' => $locale,
             'translations' => fn () => $this->translations($locale),
+            'marquee' => fn () => SiteContent::marquee($locale) ?? $this->defaultMarquee($locale),
             'navProducts' => fn () => Product::where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(['slug', 'correction_type', 'name_id', 'name_en', 'tagline_id', 'tagline_en'])
@@ -62,14 +64,43 @@ class HandleInertiaRequests extends Middleware
     }
 
     /**
-     * Load the lang/{locale}.json dictionary for the Vue useTranslation() composable.
+     * The lang/{locale}.json dictionary for useTranslation(), with the admin's "Konten Situs" edits on top.
      *
      * @return array<string, string>
      */
     private function translations(string $locale): array
     {
-        $path = lang_path("{$locale}.json");
+        return [...$this->langFile($locale), ...SiteContent::overrides($locale)];
+    }
 
-        return is_file($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
+    /**
+     * Marquee phrases from the lang file (marquee.1, marquee.2, ...) when the admin has not set any.
+     *
+     * @return list<string>
+     */
+    private function defaultMarquee(string $locale): array
+    {
+        $lang = $this->langFile($locale);
+        $phrases = [];
+        for ($n = 1; isset($lang["marquee.{$n}"]); $n++) {
+            $phrases[] = $lang["marquee.{$n}"];
+        }
+
+        return $phrases;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function langFile(string $locale): array
+    {
+        static $cache = [];
+
+        if (! isset($cache[$locale])) {
+            $path = lang_path("{$locale}.json");
+            $cache[$locale] = is_file($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
+        }
+
+        return $cache[$locale];
     }
 }

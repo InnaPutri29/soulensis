@@ -12,6 +12,7 @@ import FaqAccordion from '@/Components/Home/FaqAccordion.vue';
 defineProps({
     products: { type: Array, default: () => [] },
     reviews: { type: Array, default: () => [] },
+    faqs: { type: Array, default: () => [] },
 });
 </script>
 
@@ -24,6 +25,6 @@ defineProps({
         <LensShowcase :products="products" />
         <InstallGuideTabs />
         <ReviewsSection :reviews="reviews" />
-        <FaqAccordion />
+        <FaqAccordion :faqs="faqs" />
     </StorefrontLayout>
 </template>

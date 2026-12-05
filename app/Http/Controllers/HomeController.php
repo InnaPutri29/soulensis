@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Faq;
 use App\Models\Review;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -40,6 +41,8 @@ class HomeController extends Controller
         return Inertia::render('Home', [
             'products' => $products,
             'reviews' => $reviews,
+            'faqs' => Faq::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn (Faq $faq) => $faq->toStorefront($locale)),
         ]);
     }
 }

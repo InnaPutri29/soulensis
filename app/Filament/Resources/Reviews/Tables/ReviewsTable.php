@@ -22,14 +22,14 @@ class ReviewsTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('reviewer_name')->label('Pengulas')->searchable()->weight('bold')
-                    ->description(fn ($record) => EyewearTypes::labels()[$record->eyewear_type] ?? $record->eyewear_type),
+                TextColumn::make('reviewer_name')->label('Ulasan')->searchable(['reviewer_name', 'comment_id'])->weight('bold')
+                    ->description(fn ($record) => str($record->comment_id)->limit(160))
+                    ->wrap(),
                 TextColumn::make('product.name_id')->label('Produk')
-                    ->formatStateUsing(fn ($record) => $record->product?->shortName('id')),
+                    ->formatStateUsing(fn ($record) => $record->product?->shortName('id'))
+                    ->description(fn ($record) => EyewearTypes::labels()[$record->eyewear_type] ?? $record->eyewear_type),
                 TextColumn::make('rating')->label('Rating')->sortable()
                     ->formatStateUsing(fn (int $state) => str_repeat('★', $state).str_repeat('☆', 5 - $state)),
-                TextColumn::make('comment_id')->label('Komentar')->limit(70)->wrap()->searchable()
-                    ->tooltip(fn ($record) => $record->comment_id),
                 IconColumn::make('is_verified')->label('Terverifikasi')->boolean(),
                 ToggleColumn::make('is_published')->label('Tampil'),
                 TextColumn::make('created_at')->label('Masuk')->dateTime('d M Y')->sortable(),
