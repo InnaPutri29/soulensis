@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Soulensis Admin')
             ->brandLogo(asset('images/logo.jpeg'))
             ->brandLogoHeight('2rem')
-            ->favicon(asset('images/logo.jpeg'))
+            ->favicon(asset('favicon-32.png'))
             ->colors([
                 'primary' => Color::Zinc,
             ])
