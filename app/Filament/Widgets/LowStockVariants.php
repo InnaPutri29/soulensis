@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class LowStockVariants extends TableWidget
 {
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 5;
 
     protected int|string|array $columnSpan = 'full';
 
@@ -26,6 +26,9 @@ class LowStockVariants extends TableWidget
                 ->where('is_active', true)
                 ->whereColumn('stock', '<=', 'low_stock_threshold')
                 ->orderBy('stock'))
+            ->emptyStateHeading('Semua stok dioptri aman')
+            ->emptyStateDescription('Varian yang stoknya di bawah batas minimum akan muncul di sini.')
+            ->emptyStateIcon('heroicon-o-check-circle')
             ->columns([
                 TextColumn::make('product.name_id')->label('Produk'),
                 TextColumn::make('diopter_label')->label('Dioptri'),
