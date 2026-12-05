@@ -8,6 +8,7 @@
 
 @theme {
     --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    --font-script: 'Dancing Script', 'Brush Script MT', cursive;
     --color-paper: #ffffff;
     --color-ink: #111111;
     --color-sky: #f2f2f2;
