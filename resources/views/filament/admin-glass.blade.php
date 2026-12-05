@@ -81,7 +81,8 @@
             width: 2.875rem;
             height: 2.875rem;
             min-height: 0;
-            margin-inline: auto;
+            /* The rail's inner column is narrower than the button: overflow equally on both sides. */
+            margin-inline: calc((100% - 2.875rem) / 2);
             justify-content: center;
             padding: 0 !important;
         }
