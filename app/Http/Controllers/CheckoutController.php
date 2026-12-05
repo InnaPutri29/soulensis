@@ -10,6 +10,8 @@ use App\Services\Payment\MockPaymentGateway;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 /**
  * Handles shipping rate lookup, atomic order placement, and local mock payment simulation.
@@ -21,6 +23,14 @@ class CheckoutController extends Controller
         private readonly CheckoutService $checkoutService,
         private readonly ShippingCalculatorInterface $shippingCalculator,
     ) {}
+
+    public function index(): Response
+    {
+        return Inertia::render('Checkout/Index', [
+            'paymentDriver' => config('soulensis.payment.driver'),
+            'midtransClientKey' => config('soulensis.payment.midtrans.client_key'),
+        ]);
+    }
 
     public function shippingRates(Request $request): JsonResponse
     {

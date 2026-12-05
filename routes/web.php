@@ -2,32 +2,16 @@
 
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
-use App\Http\Middleware\SetLocale;
-use Illuminate\Foundation\Application;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TrackOrderController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'stack' => [
-            'laravel' => Application::VERSION,
-            'vue' => '3.5',
-        ],
-    ]);
-})->name('home');
-
-Route::post('/locale', function (Request $request) {
-    $validated = $request->validate([
-        'locale' => ['required', 'in:id,en'],
-    ]);
-
-    $request->session()->put('locale', $validated['locale']);
-    Cookie::queue(SetLocale::COOKIE_NAME, $validated['locale'], 60 * 24 * 30);
-
-    return back();
-})->name('locale.update');
+Route::get('/', HomeController::class)->name('home');
+Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/track-order', [TrackOrderController::class, 'index'])->name('track-order');
+Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'show'])->name('show');
@@ -39,6 +23,7 @@ Route::prefix('cart')->name('cart.')->group(function () {
 });
 
 Route::prefix('checkout')->name('checkout.')->group(function () {
+    Route::get('/', [CheckoutController::class, 'index'])->name('index');
     Route::post('/shipping-rates', [CheckoutController::class, 'shippingRates'])->name('shipping-rates');
     Route::post('/', [CheckoutController::class, 'store'])->name('store');
     Route::get('/mock-pay/{order:order_number}', [CheckoutController::class, 'showMockPayment'])->name('mock-pay.show');

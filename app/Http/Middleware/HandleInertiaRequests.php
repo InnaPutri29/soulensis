@@ -42,11 +42,24 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'locale' => $locale,
+            'translations' => fn () => $this->translations($locale),
             'cart' => fn () => $cartService->summarizeForRequest($request, $locale),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
             ],
         ];
+    }
+
+    /**
+     * Load the lang/{locale}.json dictionary for the Vue useTranslation() composable.
+     *
+     * @return array<string, string>
+     */
+    private function translations(string $locale): array
+    {
+        $path = lang_path("{$locale}.json");
+
+        return is_file($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
     }
 }
