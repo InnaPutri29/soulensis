@@ -1,29 +1,35 @@
 <script setup>
-import { Glasses, HardHat, Sun, Waves } from '@lucide/vue';
+import { ref } from 'vue';
+import { useReveal } from '@/composables/useReveal';
 import { useTranslation } from '@/composables/useTranslation';
 
 const { t } = useTranslation();
+const root = ref(null);
+useReveal(root);
 
-const cards = [
-    { key: 'glasses', icon: Glasses },
-    { key: 'utility', icon: HardHat },
-    { key: 'sunglasses', icon: Sun },
-    { key: 'goggles', icon: Waves },
-];
+const rows = ['glasses', 'utility', 'sunglasses', 'goggles'];
 </script>
 
 <template>
-    <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-        <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">{{ t('compat.eyebrow') }}</p>
-        <h2 class="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">{{ t('compat.title') }}</h2>
-        <p class="mt-3 max-w-xl text-neutral-600">{{ t('compat.subtitle') }}</p>
+    <section ref="root" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-32">
+        <div class="grid gap-12 lg:grid-cols-12">
+            <div class="reveal lg:col-span-5">
+                <h2 class="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{{ t('compat.title') }}</h2>
+                <p class="mt-5 max-w-sm text-neutral-600">{{ t('compat.subtitle') }}</p>
+            </div>
 
-        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <article v-for="card in cards" :key="card.key" class="border border-neutral-200 bg-white p-6">
-                <component :is="card.icon" class="mb-6 h-6 w-6" />
-                <h3 class="font-bold">{{ t(`compat.${card.key}_title`) }}</h3>
-                <p class="mt-2 text-sm leading-6 text-neutral-600">{{ t(`compat.${card.key}_desc`) }}</p>
-            </article>
+            <ol class="lg:col-span-7">
+                <li
+                    v-for="(row, index) in rows"
+                    :key="row"
+                    class="reveal group grid grid-cols-[3rem_1fr] gap-x-4 border-t border-neutral-300/70 py-7 last:border-b sm:grid-cols-[4rem_1fr_1fr]"
+                    :style="{ transitionDelay: `${index * 70}ms` }"
+                >
+                    <span class="font-mono text-sm text-neutral-400 transition-colors group-hover:text-sky-deep">0{{ index + 1 }}</span>
+                    <h3 class="text-xl font-semibold tracking-[-0.01em] transition-transform duration-300 group-hover:translate-x-1.5">{{ t(`compat.${row}_title`) }}</h3>
+                    <p class="col-start-2 mt-2 text-sm leading-6 text-neutral-600 sm:col-start-3 sm:mt-0">{{ t(`compat.${row}_desc`) }}</p>
+                </li>
+            </ol>
         </div>
     </section>
 </template>

@@ -1,20 +1,45 @@
 <script setup>
+import { Link } from '@inertiajs/vue3';
 import { useTranslation } from '@/composables/useTranslation';
 
 const { t } = useTranslation();
+const home = route('home');
 </script>
 
 <template>
-    <footer class="border-t border-neutral-200 bg-neutral-950 pb-24 text-white md:pb-0">
-        <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            <div>
-                <div class="flex items-center gap-3">
-                    <img src="/images/logo.jpeg" alt="" class="h-8 w-8 rounded-full object-cover grayscale" />
-                    <span class="text-sm font-bold tracking-[0.14em]">SOULENSIS</span>
-                </div>
-                <p class="mt-3 max-w-md text-xs text-neutral-400">{{ t('footer.warning') }}</p>
+    <footer class="overflow-hidden bg-ink pb-24 text-white md:pb-0">
+        <div class="mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-24">
+            <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+                <p class="max-w-sm text-2xl font-medium leading-snug tracking-[-0.02em] lg:col-span-6">{{ t('footer.tagline') }}</p>
+                <nav class="flex flex-col gap-3 text-sm text-neutral-400 lg:col-span-3">
+                    <a :href="`${home}#catalog`" class="w-fit transition-colors hover:text-white">{{ t('nav.lenses') }}</a>
+                    <a :href="`${home}#guide`" class="w-fit transition-colors hover:text-white">{{ t('nav.guide') }}</a>
+                    <a :href="`${home}#faq`" class="w-fit transition-colors hover:text-white">{{ t('nav.faq') }}</a>
+                    <Link :href="route('track-order')" class="w-fit transition-colors hover:text-white">{{ t('nav.track') }}</Link>
+                </nav>
+                <p class="text-sm leading-6 text-neutral-400 lg:col-span-3">{{ t('footer.warning') }}</p>
             </div>
-            <p class="text-xs text-neutral-400">© 2026 Soulensis. {{ t('footer.rights') }}</p>
+        </div>
+
+        <p class="footer-wordmark mt-16 select-none whitespace-nowrap text-center font-semibold uppercase leading-[0.8] tracking-[-0.05em]" aria-hidden="true">
+            Soulensis
+        </p>
+
+        <div class="mx-auto flex max-w-7xl justify-between gap-4 border-t border-white/10 px-5 py-6 text-xs text-neutral-500 lg:px-8">
+            <span>© 2026 Soulensis</span>
+            <span>{{ t('footer.rights') }}</span>
         </div>
     </footer>
 </template>
+
+<style scoped>
+.footer-wordmark {
+    font-size: clamp(72px, 21vw, 330px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+    transition: -webkit-text-stroke-color 0.6s ease;
+}
+.footer-wordmark:hover {
+    -webkit-text-stroke-color: rgba(219, 232, 243, 0.9);
+}
+</style>

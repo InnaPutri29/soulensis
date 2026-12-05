@@ -24,6 +24,7 @@ class HomeController extends Controller
                 'lens_type' => $product->lens_type,
                 'correction_type' => $product->correction_type,
                 'name' => $product->localized('name', $locale),
+                'short_name' => $product->shortName($locale),
                 'tagline' => $product->localized('tagline', $locale),
                 'base_price' => (float) $product->base_price,
                 'image' => $product->imageUrls()[0] ?? null,

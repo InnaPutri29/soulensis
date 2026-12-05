@@ -73,4 +73,14 @@ class Product extends Model
             ->values()
             ->all();
     }
+
+    /**
+     * Short storefront name, e.g. "Soulensis Classic Oval (Minus / Myopia)" -> "Classic Oval".
+     */
+    public function shortName(string $locale = 'id'): string
+    {
+        $name = preg_replace('/^Soulensis\s+/i', '', (string) $this->localized('name', $locale));
+
+        return trim((string) preg_replace('/\s*\(.*\)\s*$/', '', $name));
+    }
 }

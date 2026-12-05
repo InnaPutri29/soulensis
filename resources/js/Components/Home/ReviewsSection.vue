@@ -1,5 +1,6 @@
 <script setup>
-import { Star } from '@lucide/vue';
+import { ref } from 'vue';
+import { useReveal } from '@/composables/useReveal';
 import { useTranslation } from '@/composables/useTranslation';
 
 defineProps({
@@ -7,23 +8,32 @@ defineProps({
 });
 
 const { t } = useTranslation();
+const root = ref(null);
+useReveal(root);
 </script>
 
 <template>
-    <section id="reviews" class="border-y border-neutral-200 bg-white">
-        <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-            <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">{{ t('reviews.eyebrow') }}</p>
-            <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{{ t('reviews.title') }}</h2>
+    <section id="reviews" ref="root" class="scroll-mt-24 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-32">
+        <h2 class="reveal max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{{ t('reviews.title') }}</h2>
 
-            <div class="mt-10 grid gap-4 md:grid-cols-2">
-                <blockquote v-for="review in reviews" :key="review.reviewer_name" class="border border-neutral-200 p-6">
-                    <div class="flex gap-0.5" :aria-label="`${review.rating}/5`">
-                        <Star v-for="n in review.rating" :key="n" class="h-4 w-4 fill-neutral-950" />
-                    </div>
-                    <p class="mt-4 leading-7">“{{ review.comment }}”</p>
-                    <footer class="mt-4 text-sm font-bold">{{ review.reviewer_name }}</footer>
-                </blockquote>
-            </div>
+        <div class="mt-14 columns-1 gap-5 md:columns-2">
+            <figure
+                v-for="(review, index) in reviews"
+                :key="review.reviewer_name"
+                class="reveal mb-5 break-inside-avoid rounded-[22px] p-7 sm:p-9"
+                :class="index % 3 === 0 ? 'bg-sky' : 'bg-white'"
+                :style="{ transitionDelay: `${(index % 2) * 90}ms` }"
+            >
+                <p class="text-sm tracking-[0.2em]" :aria-label="`${review.rating}/5`">{{ '★'.repeat(review.rating) }}</p>
+                <blockquote class="mt-5 text-xl leading-[1.45] tracking-[-0.01em]">{{ review.comment }}</blockquote>
+                <figcaption class="mt-6 flex items-center gap-3 text-sm">
+                    <span class="grid h-9 w-9 place-items-center rounded-full bg-ink text-xs font-semibold text-white">{{ review.reviewer_name.charAt(0) }}</span>
+                    <span>
+                        <span class="block font-semibold">{{ review.reviewer_name }}</span>
+                        <span class="text-neutral-500 capitalize">{{ review.eyewear_type }}</span>
+                    </span>
+                </figcaption>
+            </figure>
         </div>
     </section>
 </template>

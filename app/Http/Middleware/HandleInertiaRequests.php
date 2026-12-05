@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Product;
 use App\Services\CartService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -43,6 +44,15 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'locale' => $locale,
             'translations' => fn () => $this->translations($locale),
+            'navProducts' => fn () => Product::where('is_active', true)
+                ->orderBy('sort_order')
+                ->get(['slug', 'correction_type', 'name_id', 'name_en', 'tagline_id', 'tagline_en'])
+                ->map(fn (Product $product) => [
+                    'slug' => $product->slug,
+                    'correction_type' => $product->correction_type,
+                    'name' => $product->shortName($locale),
+                    'tagline' => $product->localized('tagline', $locale),
+                ]),
             'cart' => fn () => $cartService->summarizeForRequest($request, $locale),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),

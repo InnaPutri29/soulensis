@@ -5,7 +5,7 @@ import CartDrawer from '@/Components/Cart/CartDrawer.vue';
 </script>
 
 <template>
-    <div class="min-h-screen bg-neutral-50 text-neutral-950">
+    <div class="min-h-screen bg-paper text-ink antialiased">
         <SiteHeader />
         <main>
             <slot />

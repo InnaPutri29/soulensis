@@ -7,6 +7,47 @@
 @source '../**/*.vue';
 
 @theme {
+    --color-paper: #f5f3ef;
+    --color-ink: #111111;
+    --color-sky: #dbe8f3;
+    --color-sky-deep: #6f93b4;
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-paper);
+}
+
+/* Outline display type, shared by marquee and footer wordmark. */
+.text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-ink);
+}
+
+/* Scroll reveal (see useReveal). */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
