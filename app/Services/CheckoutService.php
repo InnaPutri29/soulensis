@@ -24,6 +24,7 @@ class CheckoutService
         private readonly CartService $cartService,
         private readonly PaymentGatewayInterface $paymentGateway,
         private readonly ShippingCalculatorInterface $shippingCalculator,
+        private readonly OrderNotifier $notifier,
     ) {}
 
     /**
@@ -146,6 +147,7 @@ class CheckoutService
                 'customer_name' => $customerData['customer_name'],
                 'customer_phone' => $customerData['customer_phone'],
                 'customer_email' => $customerData['customer_email'],
+                'locale' => app()->getLocale(),
                 'shipping_address' => $customerData['shipping_address'],
                 'province_name' => $destination['province_name'] ?? ($customerData['province_name'] ?? ''),
                 'city_name' => $destination['city_name'] ?? ($customerData['city_name'] ?? ''),
@@ -186,7 +188,10 @@ class CheckoutService
             'payment_url' => $transaction['payment_url'] ?? null,
         ]);
 
-        return $order->fresh(['items', 'statusLogs']);
+        $order = $order->fresh(['items', 'statusLogs']);
+        $this->notifier->placed($order);
+
+        return $order;
     }
 
     /**
@@ -202,7 +207,9 @@ class CheckoutService
             throw new AuthorizationException('Invalid payment signature.');
         }
 
-        return DB::transaction(function () use ($payload): Order {
+        $justPaid = false;
+
+        $order = DB::transaction(function () use ($payload, &$justPaid): Order {
             $order = Order::with('items')
                 ->where('order_number', (string) ($payload['order_id'] ?? ''))
                 ->lockForUpdate()
@@ -238,6 +245,8 @@ class CheckoutService
                     'description_en' => 'Payment received and your order is being prepared.',
                 ]);
 
+                $justPaid = true;
+
                 return $order->fresh(['items', 'statusLogs']);
             }
 
@@ -265,6 +274,13 @@ class CheckoutService
 
             return $order->fresh(['items', 'statusLogs']);
         });
+
+        // Emails go out only after the payment is committed.
+        if ($justPaid) {
+            $this->notifier->paid($order);
+        }
+
+        return $order;
     }
 
     /**
@@ -272,7 +288,7 @@ class CheckoutService
      */
     public function markAsShipped(Order $order, string $trackingNumber): Order
     {
-        return DB::transaction(function () use ($order, $trackingNumber): Order {
+        $order = DB::transaction(function () use ($order, $trackingNumber): Order {
             $order->update([
                 'tracking_number' => trim($trackingNumber),
                 'order_status' => 'shipped',
@@ -290,6 +306,10 @@ class CheckoutService
 
             return $order->fresh(['statusLogs']);
         });
+
+        $this->notifier->shipped($order);
+
+        return $order;
     }
 
     /**
@@ -297,7 +317,9 @@ class CheckoutService
      */
     public function markAsCompleted(Order $order): Order
     {
-        return DB::transaction(function () use ($order): Order {
+        $wasCompleted = $order->order_status === 'completed';
+
+        $order = DB::transaction(function () use ($order): Order {
             $order->update([
                 'order_status' => 'completed',
                 'completed_at' => $order->completed_at ?? now(),
@@ -314,6 +336,12 @@ class CheckoutService
 
             return $order->fresh(['statusLogs']);
         });
+
+        if (! $wasCompleted) {
+            $this->notifier->completed($order);
+        }
+
+        return $order;
     }
 
     /**

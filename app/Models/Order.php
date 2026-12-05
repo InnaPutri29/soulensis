@@ -19,6 +19,7 @@ class Order extends Model
         'customer_name',
         'customer_phone',
         'customer_email',
+        'locale',
         'shipping_address',
         'province_name',
         'city_name',
