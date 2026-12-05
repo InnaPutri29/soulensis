@@ -10,6 +10,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -28,11 +29,15 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Soulensis Admin')
-            ->brandLogo(asset('images/logo.jpeg'))
-            ->brandLogoHeight('2rem')
+            ->brandLogo(asset('images/logo-wordmark.png'))
+            ->darkModeBrandLogo(asset('images/logo-wordmark-white.png'))
+            ->brandLogoHeight('1.75rem')
+            // Light liquid-glass styling + bigger login wordmark.
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): string => view('filament.admin-glass')->render())
             ->favicon(asset('favicon-32.png'))
             ->colors([
-                'primary' => Color::Zinc,
+                // Ink-black primary to match the storefront (buttons use 600, hover 500).
+                'primary' => array_replace(Color::Neutral, [500 => 'oklch(0.32 0 0)', 600 => 'oklch(0.2 0 0)', 700 => 'oklch(0.16 0 0)']),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
