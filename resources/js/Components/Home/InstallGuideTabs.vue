@@ -25,15 +25,15 @@ const current = computed(() => tabs.find((tab) => tab.key === active.value));
                 <h2 class="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{{ t('guide.title') }}</h2>
                 <p class="mt-5 max-w-sm text-neutral-400">{{ t('guide.subtitle') }}</p>
 
-                <div class="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" role="tablist">
+                <div class="mt-10 grid grid-cols-3 gap-1.5 rounded-2xl bg-white/5 p-1.5 ring-1 ring-white/10 sm:flex sm:flex-wrap sm:gap-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:ring-0" role="tablist">
                     <button
                         v-for="tab in tabs"
                         :key="tab.key"
                         type="button"
                         role="tab"
                         :aria-selected="active === tab.key"
-                        class="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300"
-                        :class="active === tab.key ? 'bg-white text-ink' : 'text-neutral-400 ring-1 ring-white/20 hover:text-white'"
+                        class="rounded-xl px-2 py-2.5 text-center text-[12px] font-medium leading-tight transition-colors duration-300 sm:shrink-0 sm:whitespace-nowrap sm:rounded-full sm:px-4 sm:py-2 sm:text-sm"
+                        :class="active === tab.key ? 'bg-white text-ink' : 'text-neutral-400 hover:text-white sm:ring-1 sm:ring-white/20'"
                         @click="active = tab.key"
                     >
                         {{ t(tab.label) }}
