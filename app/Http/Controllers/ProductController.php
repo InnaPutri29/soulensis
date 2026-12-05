@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\Review;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -51,7 +52,17 @@ class ProductController extends Controller
             ->with(['variants' => fn ($query) => $query->where('is_active', true)])
             ->firstOrFail();
 
+        $published = $product->reviews()->where('is_published', true);
+        $reviewSummary = [
+            'count' => (clone $published)->count(),
+            'average' => round((float) (clone $published)->avg('rating'), 1),
+        ];
+        $reviews = (clone $published)->latest()->take(12)->get()
+            ->map(fn (Review $review) => $review->toStorefront($locale));
+
         return Inertia::render('Products/Show', [
+            'reviews' => $reviews,
+            'reviewSummary' => $reviewSummary,
             'product' => [
                 'id' => $product->id,
                 'slug' => $product->slug,

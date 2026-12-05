@@ -2,12 +2,14 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import StorefrontLayout from '@/Layouts/StorefrontLayout.vue';
 import StatusTimeline from '@/Components/Track/StatusTimeline.vue';
+import ReviewForm from '@/Components/Track/ReviewForm.vue';
 import { useTranslation } from '@/composables/useTranslation';
 
 const props = defineProps({
     filters: { type: Object, default: () => ({}) },
     order: { type: Object, default: null },
     notFound: { type: Boolean, default: false },
+    reviewItems: { type: Array, default: () => [] },
 });
 
 const { t } = useTranslation();
@@ -35,6 +37,13 @@ const search = () => form.get(route('track-order'), { preserveState: true });
 
             <p v-if="notFound" class="mt-6 rounded-2xl bg-red-50 p-4 text-sm text-red-800">{{ t('track.not_found') }}</p>
             <StatusTimeline v-if="order" :order="order" class="mt-6" />
+            <ReviewForm
+                v-if="order && reviewItems.length"
+                :key="order.order_number"
+                :items="reviewItems"
+                :order-number="filters.order_number"
+                :contact="filters.contact"
+            />
         </div>
     </StorefrontLayout>
 </template>

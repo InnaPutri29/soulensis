@@ -31,15 +31,11 @@ class HomeController extends Controller
             ]);
 
         $reviews = Review::where('is_published', true)
+            ->with('product')
             ->latest()
             ->take(6)
             ->get()
-            ->map(fn (Review $review) => [
-                'reviewer_name' => $review->reviewer_name,
-                'eyewear_type' => $review->eyewear_type,
-                'rating' => $review->rating,
-                'comment' => $locale === 'en' ? $review->comment_en : $review->comment_id,
-            ]);
+            ->map(fn (Review $review) => $review->toStorefront($locale));
 
         return Inertia::render('Home', [
             'products' => $products,

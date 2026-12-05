@@ -2,6 +2,7 @@
 import SiteHeader from '@/Components/Layout/SiteHeader.vue';
 import SiteFooter from '@/Components/Layout/SiteFooter.vue';
 import CartDrawer from '@/Components/Cart/CartDrawer.vue';
+import FlashToast from '@/Components/Layout/FlashToast.vue';
 </script>
 
 <template>
@@ -17,5 +18,6 @@ import CartDrawer from '@/Components/Cart/CartDrawer.vue';
         </main>
         <SiteFooter />
         <CartDrawer />
+        <FlashToast />
     </div>
 </template>

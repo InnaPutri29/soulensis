@@ -75,4 +75,17 @@ class Order extends Model
     {
         return $this->hasMany(OrderStatusLog::class)->orderByDesc('created_at')->orderByDesc('id');
     }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Only delivered (completed) orders may leave reviews.
+     */
+    public function canBeReviewed(): bool
+    {
+        return $this->order_status === 'completed';
+    }
 }

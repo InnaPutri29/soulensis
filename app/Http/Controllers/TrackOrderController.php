@@ -33,7 +33,23 @@ class TrackOrderController extends Controller
             $notFound = $order === null;
         }
 
+        // Completed orders can review each product once (verified buyer).
+        $reviewItems = [];
+        if ($order?->canBeReviewed()) {
+            $reviewed = $order->reviews()->pluck('product_id')->all();
+            $reviewItems = $order->items
+                ->unique('product_id')
+                ->map(fn ($item) => [
+                    'product_id' => $item->product_id,
+                    'product_name' => $item->product_name,
+                    'reviewed' => in_array($item->product_id, $reviewed, true),
+                ])
+                ->values()
+                ->all();
+        }
+
         return Inertia::render('TrackOrder/Index', [
+            'reviewItems' => $reviewItems,
             'filters' => $request->only(['order_number', 'contact']),
             'order' => $order?->only([
                 'order_number', 'customer_name', 'courier_code', 'courier_service',

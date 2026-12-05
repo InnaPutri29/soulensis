@@ -7,12 +7,15 @@ import ProductGallery from '@/Components/Product/ProductGallery.vue';
 import DiopterSelector from '@/Components/Product/DiopterSelector.vue';
 import OpticalWarning from '@/Components/Product/OpticalWarning.vue';
 import StickyBuyBar from '@/Components/Product/StickyBuyBar.vue';
+import ReviewCard from '@/Components/Review/ReviewCard.vue';
 import { useCart } from '@/composables/useCart';
 import { formatRupiah } from '@/composables/useCurrency';
 import { useTranslation } from '@/composables/useTranslation';
 
 const props = defineProps({
     product: { type: Object, required: true },
+    reviews: { type: Array, default: () => [] },
+    reviewSummary: { type: Object, default: () => ({ count: 0, average: 0 }) },
 });
 
 const { t } = useTranslation();
@@ -59,6 +62,11 @@ const submit = (thenCheckout) => {
                 <div class="space-y-6">
                     <div>
                         <h1 class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{{ product.short_name }}</h1>
+                        <a v-if="reviewSummary.count" href="#product-reviews" class="mt-2 inline-flex items-center gap-2 text-sm hover:underline">
+                            <span class="tracking-[0.15em]">{{ '★'.repeat(Math.round(reviewSummary.average)) }}<span class="opacity-25">{{ '★'.repeat(5 - Math.round(reviewSummary.average)) }}</span></span>
+                            <span class="font-semibold">{{ reviewSummary.average }}</span>
+                            <span class="text-neutral-500">· {{ t('product.reviews_count', { count: reviewSummary.count }) }}</span>
+                        </a>
                         <p class="mt-2 text-neutral-600">{{ product.tagline }}</p>
                         <p class="mt-4 text-2xl font-semibold">{{ formatRupiah(total) }} <span class="text-sm font-normal text-neutral-500">{{ t('catalog.per_pair') }}</span></p>
                     </div>
@@ -81,6 +89,19 @@ const submit = (thenCheckout) => {
                     </div>
                 </div>
             </div>
+
+            <section id="product-reviews" class="scroll-mt-24 mt-16 border-t border-neutral-200 pt-12 lg:mt-24">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <h2 class="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{{ t('product.reviews_title') }}</h2>
+                    <p v-if="reviewSummary.count" class="text-sm text-neutral-500">
+                        <span class="text-lg font-semibold text-ink">{{ reviewSummary.average }}</span> / 5 · {{ t('product.reviews_count', { count: reviewSummary.count }) }}
+                    </p>
+                </div>
+                <div v-if="reviews.length" class="mt-8 columns-1 gap-5 md:columns-2 lg:columns-3">
+                    <ReviewCard v-for="review in reviews" :key="review.id" :review="review" class="mb-5" />
+                </div>
+                <p v-else class="mt-6 text-neutral-500">{{ t('product.no_reviews') }}</p>
+            </section>
         </div>
     </StorefrontLayout>
 </template>
