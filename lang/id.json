@@ -221,5 +221,7 @@
   "whatsapp.greeting": "Halo! 👋 Ada yang bisa kami bantu soal ukuran dioptri, pemasangan, atau pesanan Anda?",
   "whatsapp.message": "Halo Admin Soulensis, saya mau tanya tentang lensa tempel.",
   "whatsapp.cta": "Chat via WhatsApp",
-  "whatsapp.close": "Tutup"
+  "whatsapp.close": "Tutup",
+  "page.updated": "Terakhir diperbarui :date",
+  "footer.info": "Informasi"
 }

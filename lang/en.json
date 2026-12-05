@@ -221,5 +221,7 @@
   "whatsapp.greeting": "Hi! 👋 Need help with diopter sizes, installation or your order?",
   "whatsapp.message": "Hi Soulensis Admin, I have a question about the stick-on lenses.",
   "whatsapp.cta": "Chat on WhatsApp",
-  "whatsapp.close": "Close"
+  "whatsapp.close": "Close",
+  "page.updated": "Last updated :date",
+  "footer.info": "Information"
 }

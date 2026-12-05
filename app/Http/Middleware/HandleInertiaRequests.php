@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Page;
 use App\Models\Product;
 use App\Models\SiteContent;
 use App\Services\CartService;
@@ -55,6 +56,7 @@ class HandleInertiaRequests extends Middleware
                     'name' => $product->shortName($locale),
                     'tagline' => $product->localized('tagline', $locale),
                 ]),
+            'footerPages' => fn () => Page::footerLinks($locale),
             'cart' => fn () => $cartService->summarizeForRequest($request, $locale),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
