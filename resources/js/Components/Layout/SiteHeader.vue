@@ -57,12 +57,7 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 lg:px-8" :class="scrolled ? 'glass h-14 max-w-6xl rounded-full !px-3 sm:!px-4' : 'h-20'">
             <Link :href="home" class="group flex items-center gap-3" aria-label="Soulensis">
-                <img
-                    src="/images/logo.jpeg"
-                    alt="Soulensis"
-                    class="h-9 w-9 rounded-full object-cover"
-                />
-                <span class="text-base font-bold tracking-[0.14em]">SOULENSIS</span>
+                <img src="/images/logo-wordmark.png" alt="Soulensis" class="h-6 w-auto sm:h-7" />
             </Link>
 
             <nav class="hidden items-center gap-1 text-[15px] font-medium lg:flex" :aria-label="t('nav.menu')">

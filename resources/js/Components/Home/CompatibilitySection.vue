@@ -11,7 +11,7 @@ const rows = ['glasses', 'utility', 'sunglasses', 'goggles'];
 </script>
 
 <template>
-    <section ref="root" class="mx-auto max-w-7xl px-5 pb-20 pt-12 lg:px-8 lg:pb-32 lg:pt-20">
+    <section ref="root" class="mx-auto max-w-7xl px-5 pb-10 pt-12 lg:px-8 lg:pb-12 lg:pt-20">
         <div class="grid gap-12 lg:grid-cols-12">
             <div class="reveal lg:col-span-5">
                 <h2 class="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{{ t('compat.title') }}</h2>

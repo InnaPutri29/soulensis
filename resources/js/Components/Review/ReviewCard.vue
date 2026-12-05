@@ -15,7 +15,7 @@ const { t } = useTranslation();
     <figure class="break-inside-avoid rounded-[22px] p-7 sm:p-9" :class="dark ? 'bg-ink text-white' : 'glass'">
         <div class="flex items-center justify-between gap-3">
             <p class="text-sm tracking-[0.2em]" :aria-label="`${review.rating}/5`">
-                <span>{{ '★'.repeat(review.rating) }}</span><span class="opacity-25">{{ '★'.repeat(5 - review.rating) }}</span>
+                <span class="text-amber-400">{{ '★'.repeat(review.rating) }}</span><span class="text-neutral-300">{{ '★'.repeat(5 - review.rating) }}</span>
             </p>
             <span v-if="showProduct && review.product_name" class="text-xs opacity-60">{{ review.product_name }}</span>
         </div>

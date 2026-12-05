@@ -42,7 +42,7 @@ const x = () => (pos.value / 100) * 800;
 </script>
 
 <template>
-    <section ref="root" class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-28">
+    <section ref="root" class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 pt-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-28 lg:pt-8">
         <div class="reveal lg:col-span-5">
             <div class="max-w-xl">
                 <p class="text-sm text-neutral-500">{{ t('compare.eyebrow') }}</p>

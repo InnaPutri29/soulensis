@@ -63,7 +63,7 @@ const submit = (thenCheckout) => {
                     <div>
                         <h1 class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{{ product.short_name }}</h1>
                         <a v-if="reviewSummary.count" href="#product-reviews" class="mt-2 inline-flex items-center gap-2 text-sm hover:underline">
-                            <span class="tracking-[0.15em]">{{ '★'.repeat(Math.round(reviewSummary.average)) }}<span class="opacity-25">{{ '★'.repeat(5 - Math.round(reviewSummary.average)) }}</span></span>
+                            <span class="tracking-[0.15em] text-amber-400">{{ '★'.repeat(Math.round(reviewSummary.average)) }}<span class="text-neutral-300">{{ '★'.repeat(5 - Math.round(reviewSummary.average)) }}</span></span>
                             <span class="font-semibold">{{ reviewSummary.average }}</span>
                             <span class="text-neutral-500">· {{ t('product.reviews_count', { count: reviewSummary.count }) }}</span>
                         </a>

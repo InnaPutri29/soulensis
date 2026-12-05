@@ -77,7 +77,7 @@ function submit() {
                                 @mouseenter="hoverRating = n"
                                 @click="form.rating = n"
                             >
-                                <Star class="h-7 w-7" :class="n <= (hoverRating || form.rating) ? 'fill-ink text-ink' : 'text-neutral-300'" />
+                                <Star class="h-7 w-7" :class="n <= (hoverRating || form.rating) ? 'fill-amber-400 text-amber-400' : 'text-neutral-300'" />
                             </button>
                         </div>
                     </div>
