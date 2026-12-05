@@ -8,6 +8,7 @@ use App\Services\Payment\MidtransPaymentGateway;
 use App\Services\Payment\MockPaymentGateway;
 use App\Services\Shipping\BiteshipShippingCalculator;
 use App\Services\Shipping\MockShippingCalculator;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,6 +38,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // The Vite dev server (npm run dev) only exists on this machine. Visitors coming through a tunnel or a
+        // real domain must get the built assets, otherwise the page stays blank.
+        if (! $this->app->runningInConsole() && ! in_array(request()->getHost(), ['localhost', '127.0.0.1', '::1', '[::1]'], true)) {
+            Vite::useHotFile(storage_path('framework/vite.hot.disabled'));
+        }
     }
 }
