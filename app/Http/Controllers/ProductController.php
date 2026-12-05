@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\Review;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -40,6 +41,7 @@ class ProductController extends Controller
 
         return Inertia::render('Products/Index', [
             'products' => $products,
+            'seo' => Seo::make(__('products.title')),
         ]);
     }
 
@@ -60,7 +62,35 @@ class ProductController extends Controller
         $reviews = (clone $published)->latest()->take(12)->get()
             ->map(fn (Review $review) => $review->toStorefront($locale));
 
+        $name = $product->localized('name', $locale);
+        $image = $product->imageUrls()[0] ?? null;
+        $inStock = $product->variants->sum('stock') > 0;
+
+        $seo = Seo::make($product->shortName($locale), $product->localized('description', $locale), $image, 'product');
+        // Google rich result: price, stock and star rating under the search result.
+        $seo['schema'] = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $name,
+            'description' => $seo['description'],
+            'image' => $seo['image'],
+            'brand' => ['@type' => 'Brand', 'name' => 'Soulensis'],
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => (string) (int) $product->base_price,
+                'priceCurrency' => 'IDR',
+                'availability' => $inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                'url' => $seo['url'],
+            ],
+            'aggregateRating' => $reviewSummary['count'] > 0 ? [
+                '@type' => 'AggregateRating',
+                'ratingValue' => $reviewSummary['average'],
+                'reviewCount' => $reviewSummary['count'],
+            ] : null,
+        ]);
+
         return Inertia::render('Products/Show', [
+            'seo' => $seo,
             'reviews' => $reviews,
             'reviewSummary' => $reviewSummary,
             'product' => [

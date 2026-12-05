@@ -6,6 +6,7 @@ use App\Models\Page;
 use App\Models\Product;
 use App\Models\SiteContent;
 use App\Services\CartService;
+use App\Support\Seo;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -56,6 +57,8 @@ class HandleInertiaRequests extends Middleware
                     'name' => $product->shortName($locale),
                     'tagline' => $product->localized('tagline', $locale),
                 ]),
+            // Pages override this with their own title/description/image.
+            'seo' => fn () => Seo::make(),
             'footerPages' => fn () => Page::footerLinks($locale),
             'cart' => fn () => $cartService->summarizeForRequest($request, $locale),
             'flash' => [

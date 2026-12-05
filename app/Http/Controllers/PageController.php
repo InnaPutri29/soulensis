@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -23,6 +24,7 @@ class PageController extends Controller
                 'html' => $page->bodyHtml($locale),
                 'updated_at' => $page->updated_at?->toDateString(),
             ],
+            'seo' => Seo::make($page->localizedTitle($locale), $page->bodyHtml($locale), type: 'article'),
         ]);
     }
 }

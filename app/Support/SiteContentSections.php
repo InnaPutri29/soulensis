@@ -23,10 +23,11 @@ class SiteContentSections
         'Instagram' => ['instagram.'],
         'WhatsApp' => ['whatsapp.'],
         'Footer' => ['footer.'],
+        'SEO' => ['seo.'],
     ];
 
     private const WORDS = [
-        'eyebrow' => 'Label kecil', 'title' => 'Judul', 'subtitle' => 'Subjudul', 'desc' => 'Deskripsi',
+        'eyebrow' => 'Label kecil', 'title' => 'Judul', 'subtitle' => 'Subjudul', 'desc' => 'Deskripsi', 'description' => 'Deskripsi (Google & preview link)',
         'badge' => 'Badge', 'cta' => 'Tombol', 'shop' => 'belanja', 'guide' => 'panduan', 'pill' => 'Chip',
         'tab' => 'Tab', 'install' => 'pemasangan', 'precision' => 'presisi', 'care' => 'perawatan',
         'prep' => 'Persiapan', 'step' => 'Langkah', 'prec' => 'Presisi', 'tip' => 'Tips', 'stick' => 'menempel',
