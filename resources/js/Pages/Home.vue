@@ -9,11 +9,13 @@ import LensShowcase from '@/Components/Home/LensShowcase.vue';
 import InstallGuideTabs from '@/Components/Home/InstallGuideTabs.vue';
 import ReviewsSection from '@/Components/Home/ReviewsSection.vue';
 import FaqAccordion from '@/Components/Home/FaqAccordion.vue';
+import InstagramFeed from '@/Components/Home/InstagramFeed.vue';
 
 defineProps({
     products: { type: Array, default: () => [] },
     reviews: { type: Array, default: () => [] },
     faqs: { type: Array, default: () => [] },
+    instagramPosts: { type: Array, default: () => [] },
 });
 </script>
 
@@ -28,5 +30,6 @@ defineProps({
         <InstallGuideTabs />
         <ReviewsSection :reviews="reviews" />
         <FaqAccordion :faqs="faqs" />
+        <InstagramFeed :posts="instagramPosts" />
     </StorefrontLayout>
 </template>

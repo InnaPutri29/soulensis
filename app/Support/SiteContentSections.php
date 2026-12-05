@@ -20,6 +20,8 @@ class SiteContentSections
         'Katalog' => ['catalog.eyebrow', 'catalog.title', 'catalog.subtitle'],
         'Panduan' => ['guide.'],
         'Ulasan & FAQ' => ['reviews.', 'faq.eyebrow', 'faq.title'],
+        'Instagram' => ['instagram.'],
+        'WhatsApp' => ['whatsapp.'],
         'Footer' => ['footer.'],
     ];
 
@@ -32,6 +34,8 @@ class SiteContentSections
         'utility' => 'Kacamata kerja', 'sunglasses' => 'Kacamata hitam', 'goggles' => 'Goggles',
         'before' => 'Label sebelum', 'after' => 'Label sesudah', 'scene' => 'Tab', 'distance' => 'jarak jauh', 'reading' => 'baca dekat', 'note' => 'Catatan', 'drag' => 'Label aksesibilitas',
         'attached' => 'saat terpasang', 'removed' => 'saat dilepas', 'avoid' => 'yang dihindari', 'reuse' => 'pakai ulang',
+        'handle' => 'Nama akun', 'url' => 'Link profil', 'view' => 'Label aksesibilitas', 'post' => 'post',
+        'number' => 'Nomor WhatsApp admin', 'status' => 'Status', 'greeting' => 'Sapaan di pop-up', 'message' => 'Pesan awal otomatis', 'close' => 'Label tombol tutup',
     ];
 
     /**

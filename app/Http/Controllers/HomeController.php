@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Faq;
+use App\Models\InstagramPost;
 use App\Models\Review;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -43,6 +44,8 @@ class HomeController extends Controller
             'reviews' => $reviews,
             'faqs' => Faq::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
                 ->map(fn (Faq $faq) => $faq->toStorefront($locale)),
+            'instagramPosts' => InstagramPost::where('is_active', true)->orderBy('sort_order')->orderBy('id')->take(10)->get()
+                ->map(fn (InstagramPost $post) => $post->toStorefront()),
         ]);
     }
 }

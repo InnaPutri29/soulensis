@@ -208,5 +208,18 @@
   "compare.scene_distance": "Distance · Minus",
   "compare.scene_reading": "Reading · Plus",
   "compare.note": "Illustration. Actual results depend on choosing the right power.",
-  "compare.drag": "Drag the before and after comparison"
+  "compare.drag": "Drag the before and after comparison",
+  "instagram.title": "Our Instagram",
+  "instagram.subtitle": "How-tos, eyewear inspiration and stories from Soulensis customers.",
+  "instagram.handle": "@soulensis.id",
+  "instagram.url": "https://www.instagram.com/soulensis.id/",
+  "instagram.cta": "Follow on Instagram",
+  "instagram.view_post": "Open Instagram post",
+  "whatsapp.number": "+62 851-5604-0676",
+  "whatsapp.title": "Soulensis Admin",
+  "whatsapp.status": "Usually replies within minutes",
+  "whatsapp.greeting": "Hi! 👋 Need help with diopter sizes, installation or your order?",
+  "whatsapp.message": "Hi Soulensis Admin, I have a question about the stick-on lenses.",
+  "whatsapp.cta": "Chat on WhatsApp",
+  "whatsapp.close": "Close"
 }

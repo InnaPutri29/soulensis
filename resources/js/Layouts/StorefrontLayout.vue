@@ -3,6 +3,7 @@ import SiteHeader from '@/Components/Layout/SiteHeader.vue';
 import SiteFooter from '@/Components/Layout/SiteFooter.vue';
 import CartDrawer from '@/Components/Cart/CartDrawer.vue';
 import FlashToast from '@/Components/Layout/FlashToast.vue';
+import WhatsAppButton from '@/Components/Layout/WhatsAppButton.vue';
 </script>
 
 <template>
@@ -19,5 +20,6 @@ import FlashToast from '@/Components/Layout/FlashToast.vue';
         <SiteFooter />
         <CartDrawer />
         <FlashToast />
+        <WhatsAppButton />
     </div>
 </template>

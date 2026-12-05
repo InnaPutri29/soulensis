@@ -208,5 +208,18 @@
   "compare.scene_distance": "Jarak Jauh · Minus",
   "compare.scene_reading": "Baca Dekat · Plus",
   "compare.note": "Ilustrasi. Hasil sebenarnya tergantung kecocokan dioptri mata Anda.",
-  "compare.drag": "Geser pembanding sebelum dan sesudah"
+  "compare.drag": "Geser pembanding sebelum dan sesudah",
+  "instagram.title": "Instagram Kami",
+  "instagram.subtitle": "Lihat cara pemakaian, inspirasi kacamata, dan cerita pelanggan Soulensis.",
+  "instagram.handle": "@soulensis.id",
+  "instagram.url": "https://www.instagram.com/soulensis.id/",
+  "instagram.cta": "Ikuti di Instagram",
+  "instagram.view_post": "Buka post Instagram",
+  "whatsapp.number": "+62 851-5604-0676",
+  "whatsapp.title": "Admin Soulensis",
+  "whatsapp.status": "Biasanya membalas dalam beberapa menit",
+  "whatsapp.greeting": "Halo! 👋 Ada yang bisa kami bantu soal ukuran dioptri, pemasangan, atau pesanan Anda?",
+  "whatsapp.message": "Halo Admin Soulensis, saya mau tanya tentang lensa tempel.",
+  "whatsapp.cta": "Chat via WhatsApp",
+  "whatsapp.close": "Tutup"
 }
