@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * Stick-on corrective lens product model with bilingual storefront copy.
+ */
+class Product extends Model
+{
+    protected $fillable = [
+        'slug',
+        'lens_type',
+        'correction_type',
+        'name_id',
+        'name_en',
+        'tagline_id',
+        'tagline_en',
+        'description_id',
+        'description_en',
+        'placement_guide_id',
+        'placement_guide_en',
+        'base_price',
+        'images',
+        'sort_order',
+        'is_active',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'base_price' => 'decimal:2',
+            'images' => 'array',
+            'sort_order' => 'integer',
+            'is_active' => 'boolean',
+        ];
+    }
+
+    public function variants(): HasMany
+    {
+        return $this->hasMany(ProductVariant::class)->orderBy('diopter_value');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Resolve localized field value with Indonesian fallback.
+     */
+    public function localized(string $field, string $locale = 'id'): ?string
+    {
+        $suffix = $locale === 'en' ? 'en' : 'id';
+
+        return $this->{"{$field}_{$suffix}"} ?? $this->{"{$field}_id"};
+    }
+}
