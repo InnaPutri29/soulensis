@@ -25,9 +25,9 @@ class Fase1SetupTest extends TestCase
         $this->seed(SoulensisCatalogSeeder::class);
 
         $this->assertDatabaseCount('products', 3);
-        $this->assertSame(15, Product::where('slug', 'classic-oval')->firstOrFail()->variants()->count());
-        $this->assertSame(15, Product::where('slug', 'extended-size')->firstOrFail()->variants()->count());
-        $this->assertSame(9, Product::where('slug', 'half-moon-reading')->firstOrFail()->variants()->count());
+        $this->assertSame(16, Product::where('slug', 'classic-oval')->firstOrFail()->variants()->count());
+        $this->assertSame(16, Product::where('slug', 'extended-size')->firstOrFail()->variants()->count());
+        $this->assertSame(15, Product::where('slug', 'half-moon-reading')->firstOrFail()->variants()->count());
 
         $voucher = Voucher::where('code', 'SOULENSIS10')->firstOrFail();
         $this->assertSame(14900.0, $voucher->calculateDiscount(149000));

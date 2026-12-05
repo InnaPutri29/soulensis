@@ -28,15 +28,19 @@ class SoulensisCatalogSeeder extends Seeder
             ]
         );
 
+        // Supplier diopter list (label => factory code). Minus = CX2630xx, Plus = CX2010xx.
         $myopiaDiopters = [
-            '-0.50', '-0.75', '-1.00', '-1.25', '-1.50', '-1.75',
-            '-2.00', '-2.25', '-2.50', '-2.75', '-3.00',
-            '-3.50', '-4.00', '-4.50', '-5.00',
+            '-1.00' => 'CX263009', '-1.25' => 'CX263010', '-1.50' => 'CX263001', '-1.75' => 'CX263011',
+            '-2.00' => 'CX263002', '-2.25' => 'CX263012', '-2.50' => 'CX263003', '-2.75' => 'CX263013',
+            '-3.00' => 'CX263004', '-3.25' => 'CX263014', '-3.50' => 'CX263005', '-3.75' => 'CX263015',
+            '-4.00' => 'CX263006', '-4.50' => 'CX263016', '-5.00' => 'CX263007', '-6.00' => 'CX263008',
         ];
 
         $readingDiopters = [
-            '+1.00', '+1.25', '+1.50', '+1.75',
-            '+2.00', '+2.25', '+2.50', '+3.00', '+3.50',
+            '+1.00' => 'CX201001', '+1.25' => 'CX201002', '+1.50' => 'CX201003', '+1.75' => 'CX201004',
+            '+2.00' => 'CX201005', '+2.25' => 'CX201014', '+2.50' => 'CX201006', '+2.75' => 'CX201007',
+            '+3.00' => 'CX201008', '+3.50' => 'CX201009', '+4.00' => 'CX201015', '+4.50' => 'CX201010',
+            '+5.00' => 'CX201011', '+5.50' => 'CX201012', '+6.00' => 'CX201013',
         ];
 
         $catalog = [
@@ -106,9 +110,13 @@ class SoulensisCatalogSeeder extends Seeder
                 array_merge($entry, ['is_active' => true])
             );
 
-            foreach ($diopters as $label) {
+            // Deactivate diopters no longer in the supplier list (keeps order history intact).
+            $product->variants()
+                ->whereNotIn('diopter_label', array_keys($diopters))
+                ->update(['is_active' => false]);
+
+            foreach ($diopters as $label => $factoryCode) {
                 $numeric = (float) $label;
-                $skuCode = str_replace(['+', '-', '.'], ['P', 'M', ''], $label);
 
                 ProductVariant::updateOrCreate(
                     [
@@ -116,7 +124,7 @@ class SoulensisCatalogSeeder extends Seeder
                         'diopter_label' => $label,
                     ],
                     [
-                        'sku' => "{$skuPrefix}-{$skuCode}",
+                        'sku' => "{$skuPrefix}-{$factoryCode}",
                         'diopter_value' => $numeric,
                         'stock' => 20,
                         'low_stock_threshold' => 5,
