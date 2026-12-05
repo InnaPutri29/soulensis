@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Voucher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Seeds the initial Soulensis admin account, 3 core stick-on lens products,
@@ -18,15 +19,7 @@ class SoulensisCatalogSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@soulensis.id'],
-            [
-                'name' => 'Admin Soulensis',
-                'password' => Hash::make('password'),
-                'is_admin' => true,
-                'email_verified_at' => now(),
-            ]
-        );
+        $this->seedAdmin();
 
         // Supplier diopter list (label => factory code). Minus = CX2630xx, Plus = CX2010xx.
         $myopiaDiopters = [
@@ -218,5 +211,27 @@ class SoulensisCatalogSeeder extends Seeder
                 ])
             );
         }
+    }
+
+    /**
+     * Admin login from .env (ADMIN_EMAIL / ADMIN_PASSWORD). Without ADMIN_PASSWORD a new account gets
+     * "password" only in local/testing; elsewhere a random one (set ADMIN_PASSWORD and re-seed to choose it).
+     */
+    private function seedAdmin(): void
+    {
+        $admin = User::firstOrNew(['email' => config('soulensis.admin.email')]);
+        $password = config('soulensis.admin.password');
+
+        if (filled($password)) {
+            $admin->password = Hash::make($password);
+        } elseif (! $admin->exists) {
+            $admin->password = Hash::make(app()->environment('local', 'testing') ? 'password' : Str::random(32));
+        }
+
+        $admin->forceFill([
+            'name' => $admin->name ?: 'Admin Soulensis',
+            'is_admin' => true,
+            'email_verified_at' => $admin->email_verified_at ?? now(),
+        ])->save();
     }
 }

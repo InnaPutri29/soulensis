@@ -1,6 +1,16 @@
 <?php
 
 return [
+    // Admin account + panel. The seeder only sets the password when the account is new or ADMIN_PASSWORD is set,
+    // so a password changed later is never reset back by re-seeding.
+    'admin' => [
+        'email' => env('ADMIN_EMAIL', 'admin@soulensis.id'),
+        'password' => env('ADMIN_PASSWORD'),
+        'path' => env('ADMIN_PATH', 'admin'),
+        // Where "new paid order" emails go (defaults to the admin login email).
+        'notify_email' => env('ADMIN_NOTIFY_EMAIL'),
+    ],
+
     'payment' => [
         'driver' => env('PAYMENT_DRIVER', 'mock'),
         'midtrans' => [

@@ -26,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+            ->path(config('soulensis.admin.path', 'admin'))
             ->login()
             ->brandName('Soulensis Admin')
             ->brandLogo(asset('images/logo-wordmark.png'))
