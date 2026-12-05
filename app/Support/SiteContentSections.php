@@ -16,6 +16,7 @@ class SiteContentSections
     private const SECTIONS = [
         'Hero' => ['hero.'],
         'Kompatibilitas' => ['compat.'],
+        'Sebelum/Sesudah' => ['compare.'],
         'Katalog' => ['catalog.eyebrow', 'catalog.title', 'catalog.subtitle'],
         'Panduan' => ['guide.'],
         'Ulasan & FAQ' => ['reviews.', 'faq.eyebrow', 'faq.title'],
@@ -29,6 +30,7 @@ class SiteContentSections
         'prep' => 'Persiapan', 'step' => 'Langkah', 'prec' => 'Presisi', 'tip' => 'Tips', 'stick' => 'menempel',
         'warning' => 'Peringatan', 'tagline' => 'Tagline', 'rights' => 'Hak cipta', 'glasses' => 'Kacamata harian',
         'utility' => 'Kacamata kerja', 'sunglasses' => 'Kacamata hitam', 'goggles' => 'Goggles',
+        'before' => 'Label sebelum', 'after' => 'Label sesudah', 'scene' => 'Tab', 'distance' => 'jarak jauh', 'reading' => 'baca dekat', 'note' => 'Catatan', 'drag' => 'Label aksesibilitas',
         'attached' => 'saat terpasang', 'removed' => 'saat dilepas', 'avoid' => 'yang dihindari', 'reuse' => 'pakai ulang',
     ];
 

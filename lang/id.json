@@ -199,5 +199,14 @@
   "review.already_reviewed": "Produk ini sudah Anda ulas untuk pesanan ini.",
   "product.reviews_title": "Ulasan Pembeli",
   "product.reviews_count": ":count ulasan",
-  "product.no_reviews": "Belum ada ulasan untuk lensa ini."
+  "product.no_reviews": "Belum ada ulasan untuk lensa ini.",
+  "compare.eyebrow": "LIHAT BEDANYA",
+  "compare.title": "Geser untuk melihat perbedaannya",
+  "compare.subtitle": "Pandangan melalui kacamata hitam non-resep, sebelum dan sesudah memakai lensa tempel Soulensis.",
+  "compare.before": "Sebelum",
+  "compare.after": "Sesudah",
+  "compare.scene_distance": "Jarak Jauh · Minus",
+  "compare.scene_reading": "Baca Dekat · Plus",
+  "compare.note": "Ilustrasi. Hasil sebenarnya tergantung kecocokan dioptri mata Anda.",
+  "compare.drag": "Geser pembanding sebelum dan sesudah"
 }

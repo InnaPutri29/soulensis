@@ -199,5 +199,14 @@
   "review.already_reviewed": "You have already reviewed this product for this order.",
   "product.reviews_title": "Buyer Reviews",
   "product.reviews_count": ":count reviews",
-  "product.no_reviews": "No reviews for this lens yet."
+  "product.no_reviews": "No reviews for this lens yet.",
+  "compare.eyebrow": "SEE THE DIFFERENCE",
+  "compare.title": "Drag to see the difference",
+  "compare.subtitle": "The view through non-prescription sunglasses, before and after a Soulensis stick-on lens.",
+  "compare.before": "Before",
+  "compare.after": "After",
+  "compare.scene_distance": "Distance · Minus",
+  "compare.scene_reading": "Reading · Plus",
+  "compare.note": "Illustration. Actual results depend on choosing the right power.",
+  "compare.drag": "Drag the before and after comparison"
 }

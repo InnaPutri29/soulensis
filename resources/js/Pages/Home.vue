@@ -4,6 +4,7 @@ import StorefrontLayout from '@/Layouts/StorefrontLayout.vue';
 import HeroSection from '@/Components/Home/HeroSection.vue';
 import MarqueeBand from '@/Components/Home/MarqueeBand.vue';
 import CompatibilitySection from '@/Components/Home/CompatibilitySection.vue';
+import BeforeAfterSlider from '@/Components/Home/BeforeAfterSlider.vue';
 import LensShowcase from '@/Components/Home/LensShowcase.vue';
 import InstallGuideTabs from '@/Components/Home/InstallGuideTabs.vue';
 import ReviewsSection from '@/Components/Home/ReviewsSection.vue';
@@ -22,6 +23,7 @@ defineProps({
         <HeroSection />
         <MarqueeBand />
         <CompatibilitySection />
+        <BeforeAfterSlider />
         <LensShowcase :products="products" />
         <InstallGuideTabs />
         <ReviewsSection :reviews="reviews" />
