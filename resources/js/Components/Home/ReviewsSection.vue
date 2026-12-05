@@ -21,16 +21,16 @@ useReveal(root);
                 v-for="(review, index) in reviews"
                 :key="review.reviewer_name"
                 class="reveal mb-5 break-inside-avoid rounded-[22px] p-7 sm:p-9"
-                :class="index % 3 === 0 ? 'bg-sky' : 'bg-white'"
+                :class="index % 3 === 0 ? 'bg-ink text-white' : 'bg-sky'"
                 :style="{ transitionDelay: `${(index % 2) * 90}ms` }"
             >
                 <p class="text-sm tracking-[0.2em]" :aria-label="`${review.rating}/5`">{{ '★'.repeat(review.rating) }}</p>
                 <blockquote class="mt-5 text-xl leading-[1.45] tracking-[-0.01em]">{{ review.comment }}</blockquote>
                 <figcaption class="mt-6 flex items-center gap-3 text-sm">
-                    <span class="grid h-9 w-9 place-items-center rounded-full bg-ink text-xs font-semibold text-white">{{ review.reviewer_name.charAt(0) }}</span>
+                    <span class="grid h-9 w-9 place-items-center rounded-full text-xs font-semibold" :class="index % 3 === 0 ? 'bg-white text-ink' : 'bg-ink text-white'">{{ review.reviewer_name.charAt(0) }}</span>
                     <span>
                         <span class="block font-semibold">{{ review.reviewer_name }}</span>
-                        <span class="text-neutral-500 capitalize">{{ review.eyewear_type }}</span>
+                        <span class="capitalize opacity-60">{{ review.eyewear_type }}</span>
                     </span>
                 </figcaption>
             </figure>

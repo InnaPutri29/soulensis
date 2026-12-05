@@ -168,5 +168,12 @@
   "nav.all_lenses": "View All Lenses",
   "nav.menu": "Menu",
   "nav.close": "Close",
-  "nav.reviews": "Reviews"
+  "nav.reviews": "Reviews",
+  "products.filter_all": "All",
+  "products.filter_minus": "Minus · Distance",
+  "products.filter_plus": "Plus · Reading",
+  "products.count": ":count products",
+  "products.diopter_range": "Range :from to :to",
+  "products.empty": "No products for this filter yet.",
+  "products.title": "All Lenses"
 }

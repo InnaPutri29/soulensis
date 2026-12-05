@@ -14,7 +14,7 @@ watch(() => props.src, (src) => (failed.value = !src || src.endsWith('logo.jpeg'
 
 <template>
     <img v-if="!failed" :src="src" :alt="alt" loading="lazy" class="h-full w-full object-cover" @error="failed = true" />
-    <div v-else class="grid h-full w-full place-items-center bg-gradient-to-b from-sky to-paper" role="img" :aria-label="alt">
+    <div v-else class="grid h-full w-full place-items-center bg-gradient-to-b from-neutral-200 to-neutral-100" role="img" :aria-label="alt">
         <span v-if="lensType === 'classic_oval'" class="block h-[38%] w-[52%] rounded-[50%] border border-white/80 bg-white/40 shadow-[inset_0_2px_12px_rgba(255,255,255,.9)] backdrop-blur-sm"></span>
         <span v-else-if="lensType === 'extended_size'" class="block h-[46%] w-[52%] rounded-[32%_32%_40%_40%] border border-white/80 bg-white/40 shadow-[inset_0_2px_12px_rgba(255,255,255,.9)]"></span>
         <span v-else class="block h-[24%] w-[52%] rounded-b-full border border-t-0 border-white/80 bg-white/40 shadow-[inset_0_2px_12px_rgba(255,255,255,.9)]"></span>

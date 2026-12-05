@@ -168,5 +168,12 @@
   "nav.all_lenses": "Lihat Semua Lensa",
   "nav.menu": "Menu",
   "nav.close": "Tutup",
-  "nav.reviews": "Ulasan"
+  "nav.reviews": "Ulasan",
+  "products.filter_all": "Semua",
+  "products.filter_minus": "Minus · Rabun Jauh",
+  "products.filter_plus": "Plus · Baca",
+  "products.count": ":count produk",
+  "products.diopter_range": "Rentang :from s/d :to",
+  "products.empty": "Belum ada produk untuk filter ini.",
+  "products.title": "Semua Lensa"
 }

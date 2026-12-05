@@ -1,6 +1,6 @@
 <script setup>
 import { Link, usePage } from '@inertiajs/vue3';
-import { ArrowRight, ArrowUpRight, Menu, ShoppingBag, X } from '@lucide/vue';
+import { ArrowRight, Menu, ShoppingBag, X } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import LocaleSwitcher from '@/Components/Layout/LocaleSwitcher.vue';
 import NavDropdown from '@/Components/Layout/NavDropdown.vue';
@@ -12,6 +12,12 @@ const { t } = useTranslation();
 const { cart, open: openCart } = useCart();
 
 const products = computed(() => page.props.navProducts ?? []);
+
+// Active-page highlighting for the pill nav.
+const path = computed(() => page.url.split(/[?#]/)[0]);
+const isHome = computed(() => path.value === '/');
+const isProducts = computed(() => path.value.startsWith('/products'));
+const isTrack = computed(() => path.value.startsWith('/track-order'));
 const home = route('home');
 
 const helpLinks = computed(() => [
@@ -60,44 +66,34 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
             </Link>
 
             <nav class="hidden items-center gap-1 text-[15px] font-medium lg:flex" :aria-label="t('nav.menu')">
-                <NavDropdown :label="t('nav.lenses')" wide>
-                    <div class="grid grid-cols-3 gap-2">
-                        <Link
-                            v-for="product in products"
-                            :key="product.slug"
-                            :href="route('products.show', product.slug)"
-                            class="group/card rounded-2xl p-4 transition-colors hover:bg-neutral-100"
-                        >
-                            <span class="mb-3 grid h-14 place-items-center rounded-xl bg-neutral-100 transition-colors group-hover/card:bg-white">
-                                <span v-if="product.slug === 'classic-oval'" class="h-7 w-11 rounded-[50%] border-[3px] border-neutral-900"></span>
-                                <span v-else-if="product.slug === 'extended-size'" class="h-9 w-11 rounded-[30%_30%_40%_40%] border-[3px] border-neutral-900"></span>
-                                <span v-else class="h-5 w-11 rounded-b-full border-x-[3px] border-b-[3px] border-neutral-900"></span>
-                            </span>
-                            <span class="block text-sm font-bold leading-tight">{{ product.name.replace(/^Soulensis\s+/, '').replace(/\s*\(.*\)$/, '') }}</span>
-                            <span class="mt-1 block text-xs text-neutral-500">{{ product.correction_type === 'reading' ? 'Plus' : 'Minus' }}</span>
-                        </Link>
-                    </div>
+                <Link :href="home" class="nav-pill" :class="{ 'is-active': isHome }">{{ t('nav.home') }}</Link>
+
+                <NavDropdown :label="t('nav.lenses')" :active="isProducts">
                     <Link
-                        :href="`${home}#catalog`"
-                        class="group/all mt-2 flex items-center justify-between rounded-2xl bg-neutral-950 px-4 py-3 text-sm font-bold text-white"
+                        v-for="product in products"
+                        :key="product.slug"
+                        :href="route('products.show', product.slug)"
+                        class="flex items-center justify-between rounded-xl px-4 py-2.5 transition-colors hover:bg-neutral-100"
                     >
+                        {{ product.name }}
+                        <span class="text-xs text-neutral-400">{{ product.correction_type === 'reading' ? 'Plus' : 'Minus' }}</span>
+                    </Link>
+                    <Link :href="route('products.index')" class="mt-1 block rounded-xl border-t border-neutral-100 px-4 py-2.5 font-semibold transition-colors hover:bg-neutral-100">
                         {{ t('nav.all_lenses') }}
-                        <ArrowRight class="h-4 w-4 transition-transform group-hover/all:translate-x-1" />
                     </Link>
                 </NavDropdown>
 
                 <Link :href="`${home}#guide`" class="nav-pill">{{ t('nav.guide') }}</Link>
                 <Link :href="`${home}#reviews`" class="nav-pill">{{ t('nav.reviews') }}</Link>
 
-                <NavDropdown :label="t('nav.help')">
+                <NavDropdown :label="t('nav.help')" :active="isTrack">
                     <Link
                         v-for="link in helpLinks"
                         :key="link.label"
                         :href="link.href"
-                        class="group/item flex items-center justify-between rounded-xl px-4 py-2.5 transition-colors hover:bg-neutral-100"
+                        class="block rounded-xl px-4 py-2.5 transition-colors hover:bg-neutral-100"
                     >
-                        <span class="transition-transform duration-200 group-hover/item:translate-x-1">{{ link.label }}</span>
-                        <ArrowUpRight class="h-4 w-4 opacity-0 transition-opacity group-hover/item:opacity-100" />
+                        {{ link.label }}
                     </Link>
                 </NavDropdown>
             </nav>
@@ -151,6 +147,7 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
                         </button>
                     </div>
                     <nav class="flex-1 overflow-y-auto px-5 pb-8" @click="mobileOpen = false">
+                        <Link :href="home" class="mobile-item mb-6 block text-xl font-bold">{{ t('nav.home') }}</Link>
                         <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-400">{{ t('nav.lenses') }}</p>
                         <Link
                             v-for="(product, index) in products"
@@ -159,9 +156,10 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
                             class="mobile-item flex items-center justify-between border-b border-neutral-100 py-4 text-xl font-bold"
                             :style="{ animationDelay: `${index * 60}ms` }"
                         >
-                            {{ product.name.replace(/^Soulensis\s+/, '').replace(/\s*\(.*\)$/, '') }}
+                            {{ product.name }}
                             <ArrowRight class="h-5 w-5" />
                         </Link>
+                        <Link :href="route('products.index')" class="mobile-item block py-4 text-base font-semibold underline underline-offset-4">{{ t('nav.all_lenses') }}</Link>
                         <p class="mb-2 mt-8 text-xs font-bold uppercase tracking-[0.18em] text-neutral-400">{{ t('nav.help') }}</p>
                         <Link
                             v-for="(link, index) in helpLinks"

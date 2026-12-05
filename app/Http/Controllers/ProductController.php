@@ -12,6 +12,36 @@ use Inertia\Response;
  */
 class ProductController extends Controller
 {
+    /**
+     * Semua Produk: full catalog with per-product diopter range for the Minus/Plus filter.
+     */
+    public function index(): Response
+    {
+        $locale = app()->getLocale();
+
+        $products = Product::where('is_active', true)
+            ->orderBy('sort_order')
+            ->with(['variants' => fn ($query) => $query->where('is_active', true)])
+            ->get()
+            ->map(fn (Product $product) => [
+                'slug' => $product->slug,
+                'lens_type' => $product->lens_type,
+                'correction_type' => $product->correction_type,
+                'short_name' => $product->shortName($locale),
+                'tagline' => $product->localized('tagline', $locale),
+                'base_price' => (float) $product->base_price,
+                'image' => $product->imageUrls()[0] ?? null,
+                // Weakest power first: -1.00 to -6.00 for minus, +1.00 to +6.00 for plus.
+                'diopter_min' => $product->variants->sortBy(fn ($variant) => abs((float) $variant->diopter_value))->first()?->diopter_label,
+                'diopter_max' => $product->variants->sortBy(fn ($variant) => abs((float) $variant->diopter_value))->last()?->diopter_label,
+                'in_stock' => $product->variants->sum('stock') > 0,
+            ]);
+
+        return Inertia::render('Products/Index', [
+            'products' => $products,
+        ]);
+    }
+
     public function show(string $slug): Response
     {
         $locale = app()->getLocale();

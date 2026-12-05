@@ -38,6 +38,16 @@ class StorefrontPagesTest extends TestCase
         $this->get('/products/does-not-exist')->assertNotFound();
     }
 
+    public function test_all_products_page_lists_catalog_with_diopter_ranges(): void
+    {
+        $this->get('/products')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Products/Index')
+            ->has('products', 3)
+            ->where('products.0.diopter_min', '-1.00')
+            ->where('products.0.diopter_max', '-6.00')
+            ->where('products.2.diopter_max', '+6.00'));
+    }
+
     public function test_checkout_and_track_order_pages_render(): void
     {
         $this->get('/checkout')->assertOk()->assertInertia(fn (Assert $page) => $page

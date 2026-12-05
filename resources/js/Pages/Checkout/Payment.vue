@@ -25,7 +25,7 @@ const simulate = (action) =>
     <StorefrontLayout>
         <div class="mx-auto max-w-lg px-5 py-12">
             <h1 class="text-3xl font-bold tracking-tight">{{ t('payment.title') }}</h1>
-            <span v-if="driver === 'mock'" class="mt-3 inline-block bg-amber-100 px-2 py-1 text-xs font-bold">{{ t('payment.sandbox_badge') }}</span>
+            <span v-if="driver === 'mock'" class="mt-3 inline-block rounded-full bg-sky px-3 py-1 text-xs font-bold">{{ t('payment.sandbox_badge') }}</span>
 
             <dl class="mt-6 space-y-2 border border-neutral-200 bg-white p-5 text-sm">
                 <div class="flex justify-between"><dt>{{ t('payment.order_number') }}</dt><dd class="font-bold">{{ order.order_number }}</dd></div>

@@ -9,6 +9,7 @@ use App\Http\Controllers\TrackOrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/track-order', [TrackOrderController::class, 'index'])->name('track-order');
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');

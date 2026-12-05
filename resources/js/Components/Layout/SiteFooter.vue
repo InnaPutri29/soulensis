@@ -21,7 +21,7 @@ const home = route('home');
             </div>
         </div>
 
-        <p class="footer-wordmark mt-16 select-none whitespace-nowrap text-center font-semibold uppercase leading-[0.8] tracking-[-0.05em]" aria-hidden="true">
+        <p class="footer-wordmark font-display mx-auto mt-16 select-none whitespace-nowrap px-5 text-center uppercase leading-[0.9]" aria-hidden="true">
             Soulensis
         </p>
 
@@ -34,12 +34,14 @@ const home = route('home');
 
 <style scoped>
 .footer-wordmark {
-    font-size: clamp(72px, 21vw, 330px);
+    font-family: var(--font-display);
+    font-size: clamp(64px, 15vw, 210px);
+    letter-spacing: 0.02em;
     color: transparent;
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
     transition: -webkit-text-stroke-color 0.6s ease;
 }
 .footer-wordmark:hover {
-    -webkit-text-stroke-color: rgba(219, 232, 243, 0.9);
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.85);
 }
 </style>

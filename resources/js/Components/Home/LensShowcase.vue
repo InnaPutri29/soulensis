@@ -17,11 +17,14 @@ useReveal(root);
 </script>
 
 <template>
-    <section id="catalog" ref="root" class="scroll-mt-24 bg-white">
+    <section id="catalog" ref="root" class="scroll-mt-24 bg-sky">
         <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-32">
             <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <h2 class="max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{{ t('catalog.title') }}</h2>
-                <p class="max-w-sm text-neutral-600">{{ t('catalog.subtitle') }}</p>
+                <div class="max-w-sm">
+                    <p class="text-neutral-600">{{ t('catalog.subtitle') }}</p>
+                    <Link :href="route('products.index')" class="mt-4 inline-block text-sm font-semibold underline underline-offset-[6px]">{{ t('nav.all_lenses') }}</Link>
+                </div>
             </div>
 
             <div class="mt-14 grid gap-x-5 gap-y-12 md:grid-cols-3">
@@ -32,7 +35,7 @@ useReveal(root);
                     class="reveal group block"
                     :style="{ transitionDelay: `${index * 90}ms` }"
                 >
-                    <div class="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-paper">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-white">
                         <div class="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
                             <ProductImage :src="product.image" :alt="product.short_name" :lens-type="product.lens_type" />
                         </div>
