@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
             leave-to-class="opacity-0 -translate-y-1"
         >
             <div v-if="open" class="absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3">
-                <div class="rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.2)]" @click="open = false">
+                <div class="glass-strong rounded-2xl p-2" @click="open = false">
                     <slot />
                 </div>
             </div>

@@ -13,7 +13,7 @@ const phrases = computed(() => [1, 2, 3, 4, 5].map((n) => t(`marquee.${n}`)));
 </script>
 
 <template>
-    <section class="group overflow-hidden border-y border-neutral-300/70 py-7 sm:py-9" aria-hidden="true">
+    <section class="group overflow-hidden border-y border-neutral-300/70 pb-9 pt-6 sm:pb-12 sm:pt-8" aria-hidden="true">
         <!-- Two identical tracks slide by one track width, so the loop is seamless. -->
         <div
             class="marquee-track flex w-max group-hover:[animation-play-state:paused]"

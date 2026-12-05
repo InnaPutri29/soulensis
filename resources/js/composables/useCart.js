@@ -19,8 +19,9 @@ export function useCart() {
         open: () => (isOpen.value = true),
         close: () => (isOpen.value = false),
         addItem: (payload, visitOptions = {}) => router.post(route('cart.items.store'), payload, { ...options, ...visitOptions }),
-        updateQuantity: (itemId, quantity) => router.patch(route('cart.items.update', itemId), { quantity }, options),
-        removeItem: (itemId) => router.delete(route('cart.items.destroy', itemId), options),
+        updateQuantity: (itemId, quantity, visitOptions = {}) =>
+            router.patch(route('cart.items.update', itemId), { quantity }, { ...options, ...visitOptions }),
+        removeItem: (itemId, visitOptions = {}) => router.delete(route('cart.items.destroy', itemId), { ...options, ...visitOptions }),
         applyVoucher: (code) => router.post(route('cart.voucher.apply'), { code }, options),
         removeVoucher: () => router.delete(route('cart.voucher.remove'), options),
     };

@@ -15,7 +15,7 @@ const { t } = useTranslation();
 
 <template>
     <!-- Mobile-first sticky CTA bar (Shopee style); inline on desktop. -->
-    <div class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-neutral-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:static md:border-0 md:bg-transparent md:p-0">
+    <div class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 glass-strong rounded-t-[24px] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:rounded-none md:!shadow-none md:!backdrop-blur-none md:!border-0 md:border-0 md:bg-transparent md:p-0">
         <div class="mr-1 shrink-0 md:hidden">
             <p class="text-xs text-neutral-500">{{ t('cart.total') }}</p>
             <p class="font-bold">{{ formatRupiah(total) }}</p>

@@ -175,5 +175,6 @@
   "products.count": ":count produk",
   "products.diopter_range": "Rentang :from s/d :to",
   "products.empty": "Belum ada produk untuk filter ini.",
-  "products.title": "Semua Lensa"
+  "products.title": "Semua Lensa",
+  "cart.update_failed": "Gagal memperbarui jumlah. Coba lagi."
 }

@@ -53,9 +53,9 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
 <template>
     <header
         class="sticky top-0 z-40 transition-all duration-300"
-        :class="scrolled ? 'bg-paper/80 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl' : 'bg-paper'"
+        :class="scrolled ? 'px-3 pt-2 lg:px-6' : 'bg-paper'"
     >
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 lg:px-8" :class="scrolled ? 'h-16' : 'h-20'">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 lg:px-8" :class="scrolled ? 'glass h-14 max-w-6xl rounded-full !px-3 sm:!px-4' : 'h-20'">
             <Link :href="home" class="group flex items-center gap-3" aria-label="Soulensis">
                 <img
                     src="/images/logo.jpeg"
@@ -73,12 +73,12 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
                         v-for="product in products"
                         :key="product.slug"
                         :href="route('products.show', product.slug)"
-                        class="flex items-center justify-between rounded-xl px-4 py-2.5 transition-colors hover:bg-neutral-100"
+                        class="flex items-center justify-between rounded-xl px-4 py-2.5 transition-colors hover:bg-black/5"
                     >
                         {{ product.name }}
                         <span class="text-xs text-neutral-400">{{ product.correction_type === 'reading' ? 'Plus' : 'Minus' }}</span>
                     </Link>
-                    <Link :href="route('products.index')" class="mt-1 block rounded-xl border-t border-neutral-100 px-4 py-2.5 font-semibold transition-colors hover:bg-neutral-100">
+                    <Link :href="route('products.index')" class="mt-1 block rounded-xl border-t border-black/5 px-4 py-2.5 font-semibold transition-colors hover:bg-black/5">
                         {{ t('nav.all_lenses') }}
                     </Link>
                 </NavDropdown>
@@ -91,7 +91,7 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
                         v-for="link in helpLinks"
                         :key="link.label"
                         :href="link.href"
-                        class="block rounded-xl px-4 py-2.5 transition-colors hover:bg-neutral-100"
+                        class="block rounded-xl px-4 py-2.5 transition-colors hover:bg-black/5"
                     >
                         {{ link.label }}
                     </Link>
@@ -139,7 +139,7 @@ watch(mobileOpen, (isOpen) => document.body.classList.toggle('overflow-hidden', 
                 leave-active-class="transition-transform duration-200 ease-in"
                 leave-to-class="translate-x-full"
             >
-                <aside v-if="mobileOpen" class="fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-sm flex-col bg-white lg:hidden" role="dialog" :aria-label="t('nav.menu')">
+                <aside v-if="mobileOpen" class="glass-strong fixed inset-y-2 right-2 z-50 flex w-[85%] max-w-sm flex-col rounded-[26px] lg:hidden" role="dialog" :aria-label="t('nav.menu')">
                     <div class="flex h-20 items-center justify-between px-5">
                         <LocaleSwitcher />
                         <button type="button" class="grid h-11 w-11 place-items-center rounded-full hover:bg-neutral-100" :aria-label="t('nav.close')" @click="mobileOpen = false">

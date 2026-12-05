@@ -175,5 +175,6 @@
   "products.count": ":count products",
   "products.diopter_range": "Range :from to :to",
   "products.empty": "No products for this filter yet.",
-  "products.title": "All Lenses"
+  "products.title": "All Lenses",
+  "cart.update_failed": "Couldn't update the quantity. Please try again."
 }

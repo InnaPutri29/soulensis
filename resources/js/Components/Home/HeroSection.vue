@@ -43,7 +43,7 @@ const photoMissing = ref(false);
                 <div v-else class="h-full w-full bg-gradient-to-b from-neutral-300 via-neutral-200 to-neutral-100"></div>
             </div>
             <figcaption class="absolute inset-x-4 bottom-4 flex flex-wrap gap-2">
-                <span v-for="n in 3" :key="n" class="rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-medium backdrop-blur-md">
+                <span v-for="n in 3" :key="n" class="glass-chip rounded-full px-3.5 py-1.5 text-xs font-medium text-ink">
                     {{ t(`hero.pill_${n}`) }}
                 </span>
             </figcaption>
