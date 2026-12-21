@@ -41,13 +41,15 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /htdocs/
           # MODE SIMULASI: tidak ada file yang di-upload selama baris ini "true".
-          dry-run: true
+          dry-run: false
           # vendor sudah ada di hosting. Kalau composer.lock berubah, upload vendor manual.
           exclude: |
             **/.git*
             **/.git*/**
             .env*
             vendor/**
+            composer.json
+            composer.lock
             node_modules/**
             storage/**
             bootstrap/cache/**
