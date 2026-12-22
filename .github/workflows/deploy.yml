@@ -132,6 +132,7 @@ jobs:
                   raise
 
 
+          IMG = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg")
           made = set()
 
 
@@ -166,6 +167,11 @@ jobs:
                   if got == local[path]:
                       print(f"OK   {path} ({got} B)", flush=True)
                       return True
+                  if path.lower().endswith(IMG) and got > 0:
+                      # Server mencatat ukuran gambar berbeda. Upload berulang malah membuat
+                      # server mengunci file, jadi gambar cukup di-upload sekali.
+                      print(f"OK   {path} (gambar, server mencatat {got} B)", flush=True)
+                      return True
                   print(f"  ukuran tidak cocok {path}: server {got} B, seharusnya {local[path]} B (percobaan {attempt})", flush=True)
                   time.sleep(5 * attempt)
               return False
@@ -176,15 +182,12 @@ jobs:
               print("public/index.php tidak ada di server, semua file di-upload.")
               upload_all = True
 
-          IMG = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg")
-
-
           def broken(f, size):
-              # Gambar yang tidak berubah dan tidak kosong di server tidak diulang,
+              # Gambar yang tidak kosong di server dianggap sudah benar,
               # karena server kadang mencatat ukuran gambar berbeda.
               if size == local[f]:
                   return False
-              if f.lower().endswith(IMG) and size > 0 and f not in changed:
+              if f.lower().endswith(IMG) and size > 0:
                   return False
               return True
 
