@@ -1,0 +1,198 @@
+name: Deploy ke InfinityFree
+
+on:
+  push:
+    branches: [fase-3-storefront]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-infinityfree
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, gd, zip, bcmath
+
+      # Dibutuhkan saat build tampilan. Folder vendor tidak ikut di-upload.
+      - run: composer install --no-dev --no-scripts --no-interaction --prefer-dist
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+      - run: npm run build
+
+      # Daftar file yang berubah di push ini. Dijalankan manual = upload semua.
+      - name: Daftar file yang berubah
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            git diff --name-only "$BEFORE" HEAD > changed.txt
+          else
+            echo ALL > changed.txt
+          fi
+          echo "File berubah:"; cat changed.txt
+
+      # Upload file yang berubah atau yang ukurannya di server tidak cocok (misalnya 0 byte),
+      # lalu cek ukurannya di server dan upload ulang kalau belum sesuai.
+      # Tidak ada file di hosting yang dihapus. Tidak ikut di-upload: .env, vendor,
+      # composer.json/lock (vendor hosting khusus PHP 8.3), storage, bootstrap/cache.
+      - name: Upload ke InfinityFree
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          cat > /tmp/deploy_ftp.py <<'PYEOF'
+          import ftplib, os, subprocess, sys, time
+
+          HOST = os.environ["FTP_SERVER"]
+          USER = os.environ["FTP_USERNAME"]
+          PW = os.environ["FTP_PASSWORD"]
+          ROOT = os.environ.get("FTP_ROOT", "/htdocs")
+
+          EXCL_PREFIX = ("vendor/", "node_modules/", "storage/", "bootstrap/cache/", "public/storage/",
+                         "tests/", "docs/", "deploy/", ".github/")
+          EXCL_EXACT = {"composer.json", "composer.lock", "public/hot"}
+
+
+          def excluded(p):
+              name = p.rsplit("/", 1)[-1]
+              return p.startswith(EXCL_PREFIX) or p in EXCL_EXACT or name.startswith(".git") or name.startswith(".env")
+
+
+          files = [f for f in subprocess.check_output(["git", "ls-files"], text=True).splitlines() if f and os.path.isfile(f)]
+          for d, _, names in os.walk("public/build"):
+              files += [os.path.join(d, n).replace(os.sep, "/") for n in names]
+          files = sorted({f for f in files if not excluded(f)})
+          local = {f: os.path.getsize(f) for f in files}
+
+          changed_raw = open("changed.txt").read().split() if os.path.exists("changed.txt") else ["ALL"]
+          upload_all = "ALL" in changed_raw
+          changed = set(changed_raw)
+
+          ftp = None
+
+
+          def connect():
+              global ftp
+              for i in range(6):
+                  try:
+                      if ftp:
+                          try:
+                              ftp.close()
+                          except Exception:
+                              pass
+                      f = ftplib.FTP(HOST, timeout=60)
+                      f.login(USER, PW)
+                      f.set_pasv(True)
+                      f.voidcmd("TYPE I")
+                      ftp = f
+                      return
+                  except Exception as e:
+                      print("  koneksi gagal, coba lagi:", e, flush=True)
+                      time.sleep(5 * (i + 1))
+              sys.exit("!! Tidak bisa terhubung ke FTP.")
+
+
+          def retry(fn, *a):
+              for i in range(6):
+                  try:
+                      return fn(*a)
+                  except ftplib.error_perm:
+                      raise
+                  except Exception as e:
+                      print("  terputus, coba lagi:", e, flush=True)
+                      time.sleep(3 * (i + 1))
+                      connect()
+              sys.exit("!! FTP terus terputus.")
+
+
+          def remote_size(path):
+              try:
+                  return ftp.size(ROOT + "/" + path)
+              except ftplib.error_perm as e:
+                  if str(e).startswith("550"):
+                      return -1
+                  raise
+
+
+          made = set()
+
+
+          def mkdirs(d):
+              cur = ROOT
+              for part in [p for p in d.split("/") if p]:
+                  cur += "/" + part
+                  if cur in made:
+                      continue
+                  try:
+                      ftp.mkd(cur)
+                  except ftplib.error_perm:
+                      pass
+                  made.add(cur)
+
+
+          def store(path):
+              with open(path, "rb") as fh:
+                  ftp.storbinary("STOR " + ROOT + "/" + path, fh)
+
+
+          def put_verified(path):
+              for attempt in range(1, 6):
+                  retry(mkdirs, os.path.dirname(path))
+                  retry(store, path)
+                  got = retry(remote_size, path)
+                  if got == local[path]:
+                      print(f"OK   {path} ({got} B)", flush=True)
+                      return True
+                  print(f"  ukuran tidak cocok {path}: server {got} B, seharusnya {local[path]} B (percobaan {attempt})", flush=True)
+                  time.sleep(2 * attempt)
+              return False
+
+
+          connect()
+          if retry(remote_size, "public/index.php") < 0 and not upload_all:
+              print("public/index.php tidak ada di server, semua file di-upload.")
+              upload_all = True
+
+          todo = []
+          for f in files:
+              if upload_all or f in changed or retry(remote_size, f) != local[f]:
+                  todo.append(f)
+          print(f"==> {len(todo)} dari {len(files)} file perlu di-upload", flush=True)
+
+          failed = [f for f in todo if not put_verified(f)]
+
+          for rnd in range(1, 4):
+              print(f"==> Cek ulang ukuran semua file (putaran {rnd})", flush=True)
+              bad = [f for f in files if retry(remote_size, f) != local[f]]
+              print(f"File yang belum sesuai: {len(bad)}", flush=True)
+              if not bad:
+                  break
+              failed = [f for f in bad if not put_verified(f)]
+          else:
+              bad = [f for f in files if retry(remote_size, f) != local[f]]
+
+          ftp.quit()
+          if bad:
+              print("!! Masih belum sesuai:", *bad, sep="\n  ")
+              sys.exit(1)
+          print("==> Semua file sudah sesuai dengan ukuran aslinya.")
+          PYEOF
+          python3 -u /tmp/deploy_ftp.py
