@@ -1,4 +1,4 @@
--- Run once in phpMyAdmin (InfinityFree) BEFORE pushing the commit that adds /images/soulensis-case.jpg.
+-- Run once in phpMyAdmin (InfinityFree) AFTER the deploy that uploads /images/soulensis-case.jpg is green.
 -- Same as migration 2026_12_22_000015_use_case_photo_for_products.
 
 UPDATE products
