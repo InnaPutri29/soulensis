@@ -29,7 +29,9 @@ class HomeController extends Controller
                 'short_name' => $product->shortName($locale),
                 'tagline' => $product->localized('tagline', $locale),
                 'base_price' => (float) $product->base_price,
-                'image' => $product->imageUrls()[0] ?? null,
+                // Beranda keeps the lifestyle photo; the studio case photo is for the catalog and product pages.
+                // A photo uploaded in admin still shows here.
+                'image' => $this->landingImage($product->imageUrls()[0] ?? null),
             ]);
 
         $reviews = Review::where('is_published', true)
@@ -47,5 +49,10 @@ class HomeController extends Controller
             'instagramPosts' => InstagramPost::where('is_active', true)->orderBy('sort_order')->orderBy('id')->take(10)->get()
                 ->map(fn (InstagramPost $post) => $post->toStorefront()),
         ]);
+    }
+
+    private function landingImage(?string $image): ?string
+    {
+        return $image === null || $image === '/images/soulensis-case.jpg' ? '/images/soulensis_product.png' : $image;
     }
 }
