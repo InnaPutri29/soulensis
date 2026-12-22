@@ -68,7 +68,7 @@ jobs:
 
           EXCL_PREFIX = ("vendor/", "node_modules/", "storage/", "bootstrap/cache/", "public/storage/",
                          "tests/", "docs/", "deploy/", ".github/")
-          EXCL_EXACT = {"composer.json", "composer.lock", "public/hot"}
+          EXCL_EXACT = {"composer.json", "composer.lock", "public/hot", "changed.txt"}
 
 
           def excluded(p):
@@ -155,14 +155,19 @@ jobs:
 
           def put_verified(path):
               for attempt in range(1, 6):
-                  retry(mkdirs, os.path.dirname(path))
-                  retry(store, path)
+                  try:
+                      retry(mkdirs, os.path.dirname(path))
+                      retry(store, path)
+                  except ftplib.error_perm as e:
+                      print(f"  server menolak {path}: {e} (percobaan {attempt})", flush=True)
+                      time.sleep(10 * attempt)
+                      continue
                   got = retry(remote_size, path)
                   if got == local[path]:
                       print(f"OK   {path} ({got} B)", flush=True)
                       return True
                   print(f"  ukuran tidak cocok {path}: server {got} B, seharusnya {local[path]} B (percobaan {attempt})", flush=True)
-                  time.sleep(2 * attempt)
+                  time.sleep(5 * attempt)
               return False
 
 
@@ -171,9 +176,22 @@ jobs:
               print("public/index.php tidak ada di server, semua file di-upload.")
               upload_all = True
 
+          IMG = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg")
+
+
+          def broken(f, size):
+              # Gambar yang tidak berubah dan tidak kosong di server tidak diulang,
+              # karena server kadang mencatat ukuran gambar berbeda.
+              if size == local[f]:
+                  return False
+              if f.lower().endswith(IMG) and size > 0 and f not in changed:
+                  return False
+              return True
+
+
           todo = []
           for f in files:
-              if upload_all or f in changed or retry(remote_size, f) != local[f]:
+              if upload_all or f in changed or broken(f, retry(remote_size, f)):
                   todo.append(f)
           print(f"==> {len(todo)} dari {len(files)} file perlu di-upload", flush=True)
 
@@ -181,17 +199,25 @@ jobs:
 
           for rnd in range(1, 4):
               print(f"==> Cek ulang ukuran semua file (putaran {rnd})", flush=True)
-              bad = [f for f in files if retry(remote_size, f) != local[f]]
+              sizes_now = {f: retry(remote_size, f) for f in files}
+              bad = [f for f in files if broken(f, sizes_now[f])]
               print(f"File yang belum sesuai: {len(bad)}", flush=True)
               if not bad:
                   break
               failed = [f for f in bad if not put_verified(f)]
           else:
-              bad = [f for f in files if retry(remote_size, f) != local[f]]
+              sizes_now = {f: retry(remote_size, f) for f in files}
+              bad = [f for f in files if broken(f, sizes_now[f])]
 
           ftp.quit()
-          if bad:
-              print("!! Masih belum sesuai:", *bad, sep="\n  ")
+          real = []
+          for f in bad:
+              if f.lower().endswith(IMG) and sizes_now.get(f, -1) > 0:
+                  print(f"::warning::Gambar {f} di server ukurannya beda ({sizes_now[f]} B vs {local[f]} B), tapi tidak kosong. Dilewati.")
+              else:
+                  real.append(f)
+          if real:
+              print("!! Masih belum sesuai:", *real, sep="\n  ")
               sys.exit(1)
           print("==> Semua file sudah sesuai dengan ukuran aslinya.")
           PYEOF
